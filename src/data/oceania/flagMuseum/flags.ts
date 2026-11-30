@@ -6,7 +6,7 @@ export type OceaniaMuseumFlag = MuseumFlag & {
 };
 
 const flagImage = (countryCode: string) =>
-  `https://flagcdn.com/w320/${countryCode}.png`;
+  `https://flagcdn.com/w1280/${countryCode}.png`;
 
 export const oceaniaMuseumFlags: OceaniaMuseumFlag[] = [
   // AUSTRALIA & NEW ZEALAND
