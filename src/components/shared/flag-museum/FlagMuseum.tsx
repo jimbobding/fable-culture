@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DiscoveryRoom, { type MuseumChallenge } from "./DiscoveryRoom";
 import FlagGallery, { type MuseumFlag } from "./FlagGallery";
 import FlagExhibit from "./FlagExhibit";
 import type { FlagExhibitContent } from "./flagExhibitTypes";
@@ -19,6 +20,7 @@ type FlagMuseumProps = {
   sections: FlagMuseumSection[];
   flags?: (MuseumFlag & { regionId: string })[];
   exhibits?: Record<string, FlagExhibitContent>;
+  challenges?: MuseumChallenge[];
 };
 
 const galleryStyles = [
@@ -51,6 +53,7 @@ export default function FlagMuseum({
   sections,
   flags = [],
   exhibits = {},
+  challenges = [],
 }: FlagMuseumProps) {
   const [selectedSection, setSelectedSection] = useState<string | null>(null);
   const [selectedFlag, setSelectedFlag] = useState<MuseumFlag | null>(null);
@@ -302,6 +305,10 @@ export default function FlagMuseum({
               </div>
             </div>
           </section>
+
+          {challenges.length > 0 && (
+            <DiscoveryRoom challenges={challenges} />
+          )}
         </>
       ) : (
         /* INSIDE A GALLERY */

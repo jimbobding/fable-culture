@@ -25,6 +25,14 @@ export const oceaniaMuseumFlags: OceaniaMuseumFlag[] = [
     status: "independent",
   },
 
+  {
+    id: "norfolk-island",
+    name: "Norfolk Island",
+    image: flagImage("nf"),
+    regionId: "australia-new-zealand",
+    status: "territory",
+  },
+
   // MELANESIA
   {
     id: "papua-new-guinea",
@@ -116,6 +124,14 @@ export const oceaniaMuseumFlags: OceaniaMuseumFlag[] = [
     id: "american-samoa",
     name: "American Samoa",
     image: flagImage("as"),
+    regionId: "polynesia",
+    status: "territory",
+  },
+
+  {
+    id: "wallis-and-futuna",
+    name: "Wallis and Futuna",
+    image: flagImage("wf"),
     regionId: "polynesia",
     status: "territory",
   },

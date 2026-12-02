@@ -4,6 +4,7 @@ import FlagMuseum from "@/components/shared/flag-museum/FlagMuseum";
 import { oceaniaFlagSections } from "@/data/oceania/flagMuseum/regions";
 import { oceaniaMuseumFlags } from "@/data/oceania/flagMuseum/flags";
 import { oceaniaFlagExhibits } from "@/data/oceania/flagMuseum/exhibits";
+import { oceaniaMuseumChallenges } from "@/data/oceania/flagMuseum/challenges";
 
 export default function OceaniaFlagMuseumPage() {
   return (
@@ -26,6 +27,7 @@ export default function OceaniaFlagMuseumPage() {
         sections={oceaniaFlagSections}
         flags={oceaniaMuseumFlags}
         exhibits={oceaniaFlagExhibits}
+        challenges={oceaniaMuseumChallenges}
       />
     </main>
   );
