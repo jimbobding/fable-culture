@@ -2354,3 +2354,116 @@ As of 26 November 2026:
 The detailed dated Flag Museum handover should be used for the immediate development tasks.
 
 This master document establishes the long-term direction of the platform.
+
+## Development Milestone — 30 November 2026
+
+### Oceania Flag Museum — Functional Milestone
+
+The initial Flag Museum prototype has reached a functional development milestone.
+
+#### Git status
+
+- Branch: `feature/oceania-homepage`
+- Latest commit: `5e35a98a`
+- Working tree clean following the commit.
+- TypeScript validation passed.
+- Production build passed.
+- All 53 static pages generated successfully.
+
+#### Relevant commits
+
+- `77cbc1fe` — Complete History Expedition and certificate.
+- `e11f0830` — Build interactive Oceania Flag Museum prototype.
+- `4eaa36e5` — Expand Oceania interactive maps and Flag Museum with research moderation.
+- `5e35a98a` — Improve Oceania Flag Museum image resolution.
+
+#### Confirmed functionality
+
+- Four exhibition rooms containing 22 flags.
+- Reusable Flag Museum components with Oceania-specific data.
+- Completed Fiji demonstration exhibit.
+- Unfinished Tonga pupil research exhibit.
+- Interactive annotations and connecting arrows.
+- Pupil research submissions with explanations, initials and sources.
+- Firebase teacher authentication.
+- Teacher moderation and publication.
+- Public display of approved explanations, authorised initials and research sources.
+- Published Research Manager with editing and deletion controls.
+- Changes persist after refreshing and navigating away.
+- Deleting published research reopens the corresponding pupil investigation.
+- Other published annotations remain unaffected.
+- Fresh pupil submissions can be published without manual database repairs.
+
+#### Flag image quality
+
+File: `src/data/oceania/flagMuseum/flags.ts`
+
+Flag images were upgraded from FlagCDN 320px PNG files to 1280px PNG files.
+
+SVG images were attempted but some flags failed to display. High-resolution PNG files were selected as the current solution.
+
+Local flag storage remains a future improvement.
+
+#### Security and validation improvements
+
+- Private pupil contributions separated from public approved explanations.
+- Teacher-only moderation and publication permissions.
+- Public submission field validation.
+- Deterministic publication document IDs.
+- Duplicate publication prevention.
+- Firestore transactions for approval.
+- Temporary publication debugging log removed.
+- Targeted improvements supplied for explicit teacher authorisation of initials, initials validation and required reviewed sources.
+
+Core functionality was browser-tested. Several Firestore security simulations passed, but comprehensive security testing remains outstanding.
+
+#### Critical outstanding security work
+
+Ten legacy Firestore collections currently permit unrestricted public reads, updates and deletions.
+
+The existing page-password system does not provide database-level authorisation.
+
+The next security development phase must prioritise:
+
+- Reviewing and containing existing data exposure.
+- Involving the school's data protection lead where appropriate.
+- Secure teacher authentication across the website.
+- Database-enforced authorisation.
+- Reviewing Firebase Storage permissions.
+- Migrating legacy submission systems without breaking existing functionality.
+- Completing Flag Museum security tests.
+- Improving session handling and logout.
+
+No evidence of exploitation has been established.
+
+#### Remaining Flag Museum work
+
+- Confirm removal of fictional test publications and contributions.
+- Verify the final validation changes through browser testing.
+- Complete outstanding security simulations.
+- Verify historical flag adoption dates.
+- Review flag accuracy and geographical classifications.
+- Improve publication-to-contribution linkage.
+- Preserve original pupil research separately from reviewed explanations.
+- Improve moderation history.
+- Add a live pending contribution counter.
+- Rename the Published Research Manager component appropriately.
+- Consider locally hosted flag assets.
+- Discuss unfinished exhibits with colleagues.
+- Develop printable research worksheets.
+
+#### Technical debt
+
+The production build currently reports non-blocking warnings concerning:
+
+- Outdated baseline-browser-mapping data.
+- Deprecated `images.domains` configuration.
+- Deprecated middleware file convention.
+
+These should be addressed in a separate maintenance batch.
+
+#### Development decision
+
+The Flag Museum is functionally demonstrated and committed. This milestone does not constitute comprehensive security approval or readiness for unrestricted real pupil submissions.
+
+Do not merge into production without explicit approval and appropriate security review.
