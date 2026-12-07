@@ -2467,3 +2467,94 @@ These should be addressed in a separate maintenance batch.
 The Flag Museum is functionally demonstrated and committed. This milestone does not constitute comprehensive security approval or readiness for unrestricted real pupil submissions.
 
 Do not merge into production without explicit approval and appropriate security review.
+
+
+## Development Update — 7 December 2026 — Oceania Art
+
+**Last updated:** 2026-12-07
+**Branch:** feature/oceania-homepage
+**Feature milestone:** 7235024e
+**Status:** Art integration committed and pushed.
+
+### Completed
+
+- Oceania Culture Gallery integrated using reusable components.
+- Eight permanent cultural inspiration exhibits.
+- Educational sources displayed through the shared gallery lightbox.
+- Oceania registered within the existing Art Room admin.
+- Permanent Art Room available for future teacher-led activities.
+- Existing student artwork submission and moderation workflow retained.
+- Regional inspiration data separated from shared functionality.
+- TypeScript and production build passed.
+- All 56 static pages generated successfully.
+
+### Permanent SMSC teaching pathway
+
+1. Week 1 — Research
+2. Week 2 — Flags
+3. Week 3 — Geography
+4. Week 4 — Art and Clay Club
+5. Week 5 — History
+6. Week 6 — Cooking and R.E.
+
+This pathway is the source of truth for regional curriculum development.
+
+### Reusable Art architecture
+
+Shared functionality:
+- src/components/shared/culture-gallery/
+- src/app/lib/cultureGalleryArtRoom.ts
+- src/app/admin/culture-gallery/art-room/page.tsx
+
+Oceania-specific configuration:
+- src/data/oceania/cultureGallery/cultureGallery.ts
+- src/app/oceania/culture-gallery/page.tsx
+
+Future regions should reuse the shared components and supply
+their own regional content, images, educational sources,
+countries, theme and presentation configuration.
+
+Teacher activities should be managed through the existing
+Art Room admin rather than hardcoded into regional pages.
+
+### Development rules for future regions
+
+- Inspect existing reusable components before creating new ones.
+- Separate shared functionality from regional content.
+- Preserve existing regional functionality.
+- Use guarded Python scripts for targeted code changes.
+- Distinguish verified functionality from planned functionality.
+- Check conversation length every five assistant responses.
+- Review progress and decisions every ten responses.
+- Assess whether a handover is needed every twenty responses,
+  or sooner during lengthy development sessions.
+- Update documentation, test, commit and push at milestones.
+
+### Next development priorities
+
+1. R.E. — inspect and reuse South America religion components.
+2. Cooking — inspect and reuse the Culture Kitchen system.
+3. Redesign the Oceania homepage after completing the components.
+4. Complete printable classroom resources.
+5. Perform final accessibility, mobile and regression testing.
+
+### Outstanding verification and security
+
+- End-to-end teacher activity publishing.
+- External educational links and Smoothwall accessibility.
+- Regression testing of existing regional galleries.
+- Firebase Firestore and Storage security remediation.
+- Review Art Room queries that retrieve all projects before
+  filtering by region and publication status.
+
+Production deployment remains subject to security review
+and explicit approval.
+
+The uncommitted Oceania homepage changes are intentionally
+excluded from the Art milestone.
+
+### Handover
+
+Art development is complete for the current milestone.
+The next conversation should focus on Oceania R.E.,
+starting with inspection of the existing reusable components.
