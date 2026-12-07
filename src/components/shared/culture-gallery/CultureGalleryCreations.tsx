@@ -4,10 +4,15 @@ import { useEffect, useMemo, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 
 import { db } from "@/firebaseConfig";
-import type { CultureGalleryTheme } from "./types";
+import type {
+  CultureGalleryTheme,
+  CreativeCultureFeature,
+} from "./types";
 
 type GalleryCreation = {
   id: string;
+  isRegionalInspiration?: boolean;
+  sources?: CreativeCultureFeature["sources"];
   creatorName: string;
   submissionType: "created" | "discovered";
   artworkName?: string;
@@ -22,12 +27,16 @@ type Props = {
   region: string;
   regionName: string;
   theme: CultureGalleryTheme;
+  regionalInspiration?: CreativeCultureFeature[];
+  inspirationFirst?: boolean;
 };
 
 export default function CultureGalleryCreations({
   region,
   regionName,
   theme,
+  regionalInspiration = [],
+  inspirationFirst = false,
 }: Props) {
   const [creations, setCreations] = useState<GalleryCreation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -115,11 +124,29 @@ export default function CultureGalleryCreations({
     [creations],
   );
 
-  const discoveredWork = useMemo(
-    () =>
-      creations.filter((creation) => creation.submissionType === "discovered"),
-    [creations],
-  );
+  const discoveredWork = useMemo<GalleryCreation[]>(() => {
+    const permanentInspiration: GalleryCreation[] = regionalInspiration
+      .filter((feature) => Boolean(feature.image))
+      .map((feature) => ({
+        id: `regional-${feature.id}`,
+        isRegionalInspiration: true,
+        creatorName: "",
+        submissionType: "discovered",
+        artworkName: feature.title,
+        country: feature.country,
+        description: [feature.description, feature.culturalNote]
+          .filter(Boolean)
+          .join("\n\n"),
+        sources: feature.sources,
+        imageUrl: feature.image ?? "",
+      }));
+
+    const communityDiscoveries = creations.filter(
+      (creation) => creation.submissionType === "discovered",
+    );
+
+    return [...permanentInspiration, ...communityDiscoveries];
+  }, [creations, regionalInspiration]);
 
   const colour = (index: number) => theme.palette[index % theme.palette.length];
 
@@ -127,7 +154,7 @@ export default function CultureGalleryCreations({
   // LOADING
   // =========================================================
 
-  if (loading) {
+  if (loading && regionalInspiration.length === 0) {
     return (
       <section
         className="px-6 py-24"
@@ -140,49 +167,9 @@ export default function CultureGalleryCreations({
     );
   }
 
-  return (
+  const madeByUsSection = (
     <>
-      <section
-        className="overflow-hidden px-5 py-24 sm:px-8 lg:py-32"
-        style={{
-          backgroundColor: theme.background,
-          color: theme.text,
-        }}
-      >
-        <div className="mx-auto max-w-7xl">
-          {/* =====================================================
-              GALLERY INTRO
-          ===================================================== */}
-
-          <div className="relative mb-24 max-w-4xl">
-            <div
-              className="absolute -left-8 -top-8 h-20 w-20 rounded-full opacity-20"
-              style={{ backgroundColor: colour(1) }}
-            />
-
-            <p
-              className="relative text-xs font-black uppercase tracking-[0.32em]"
-              style={{ color: colour(0) }}
-            >
-              Our Culture Gallery
-            </p>
-
-            <h2 className="relative mt-5 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">
-              Two ways to
-              <br />
-              fill our walls.
-            </h2>
-
-            <p
-              className="relative mt-7 max-w-2xl text-lg leading-8 sm:text-xl"
-              style={{ color: theme.mutedText }}
-            >
-              Artwork inspired by {regionName}, alongside pieces, artists and
-              creative ideas we have discovered along the way.
-            </p>
-          </div>
-
-          {/* =====================================================
+{/* =====================================================
               MADE BY US
           ===================================================== */}
 
@@ -377,8 +364,12 @@ export default function CultureGalleryCreations({
               </div>
             )}
           </section>
+    </>
+  );
 
-          {/* =====================================================
+  const inspirationSection = (
+    <>
+{/* =====================================================
               INSPIRATION WE FOUND
           ===================================================== */}
 
@@ -406,9 +397,9 @@ export default function CultureGalleryCreations({
                 className="mt-4 max-w-2xl text-lg leading-7"
                 style={{ color: theme.mutedText }}
               >
-                Art, craft and creative work from {regionName} that caught our
-                eye. These pieces were discovered and shared with the gallery by
-                our community.
+                {regionalInspiration.length > 0
+                  ? `Explore art, craft and creative traditions from ${regionName}, alongside discoveries shared by our community.`
+                  : `Art, craft and creative work from ${regionName} that caught our eye. These pieces were discovered and shared with the gallery by our community.`}
               </p>
             </div>
 
@@ -539,12 +530,18 @@ export default function CultureGalleryCreations({
                                 color: theme.mutedText,
                               }}
                             >
-                              <p>
-                                Inspiration found by{" "}
-                                <strong style={{ color: theme.text }}>
-                                  {creation.creatorName || "our community"}
-                                </strong>
-                              </p>
+                              {creation.isRegionalInspiration ? (
+                                <p className="font-bold">
+                                  Regional inspiration
+                                </p>
+                              ) : (
+                                <p>
+                                  Inspiration found by{" "}
+                                  <strong style={{ color: theme.text }}>
+                                    {creation.creatorName || "our community"}
+                                  </strong>
+                                </p>
+                              )}
 
                               {creation.country && <p>{creation.country}</p>}
 
@@ -563,7 +560,9 @@ export default function CultureGalleryCreations({
                                   borderColor: `${theme.text}18`,
                                 }}
                               >
-                                “{creation.description}”
+                                {creation.isRegionalInspiration
+                                  ? creation.description
+                                  : `“${creation.description}”`}
                               </p>
                             )}
                           </div>
@@ -575,6 +574,62 @@ export default function CultureGalleryCreations({
               </div>
             )}
           </section>
+    </>
+  );
+
+  return (
+    <>
+      <section
+        className="overflow-hidden px-5 py-24 sm:px-8 lg:py-32"
+        style={{
+          backgroundColor: theme.background,
+          color: theme.text,
+        }}
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* =====================================================
+              GALLERY INTRO
+          ===================================================== */}
+
+          <div className="relative mb-24 max-w-4xl">
+            <div
+              className="absolute -left-8 -top-8 h-20 w-20 rounded-full opacity-20"
+              style={{ backgroundColor: colour(1) }}
+            />
+
+            <p
+              className="relative text-xs font-black uppercase tracking-[0.32em]"
+              style={{ color: colour(0) }}
+            >
+              Our Culture Gallery
+            </p>
+
+            <h2 className="relative mt-5 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">
+              Two ways to
+              <br />
+              fill our walls.
+            </h2>
+
+            <p
+              className="relative mt-7 max-w-2xl text-lg leading-8 sm:text-xl"
+              style={{ color: theme.mutedText }}
+            >
+              Artwork inspired by {regionName}, alongside pieces, artists and
+              creative ideas we have discovered along the way.
+            </p>
+          </div>
+
+          {inspirationFirst ? (
+            <>
+              {inspirationSection}
+              {madeByUsSection}
+            </>
+          ) : (
+            <>
+              {madeByUsSection}
+              {inspirationSection}
+            </>
+          )}
         </div>
       </section>
 
@@ -670,11 +725,15 @@ export default function CultureGalleryCreations({
 
                   <div className="mt-5">
                     <p className="text-xs font-black uppercase tracking-wider text-slate-400">
-                      Shared by
+                      {selectedArtwork.isRegionalInspiration
+                        ? "Collection"
+                        : "Shared by"}
                     </p>
 
                     <p className="mt-1 font-bold text-slate-900">
-                      {selectedArtwork.creatorName || "Our community"}
+                      {selectedArtwork.isRegionalInspiration
+                        ? "Regional inspiration"
+                        : selectedArtwork.creatorName || "Our community"}
                     </p>
                   </div>
 
@@ -701,14 +760,44 @@ export default function CultureGalleryCreations({
               {selectedArtwork.description && (
                 <div className="mt-6 border-t border-slate-200 pt-5">
                   <p className="text-xs font-black uppercase tracking-wider text-slate-400">
-                    Thoughts
+                    {selectedArtwork.isRegionalInspiration
+                      ? "About this tradition"
+                      : "Thoughts"}
                   </p>
 
-                  <p className="mt-2 leading-7 text-slate-700">
+                  <p className="mt-2 whitespace-pre-line leading-7 text-slate-700">
                     {selectedArtwork.description}
                   </p>
                 </div>
               )}
+
+              {selectedArtwork.sources &&
+                selectedArtwork.sources.length > 0 && (
+                  <div className="mt-6 border-t border-slate-200 pt-5">
+                    <p className="text-xs font-black uppercase tracking-wider text-slate-400">
+                      Discover more
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      Explore these resources to learn more about this artwork
+                      and its cultural traditions.
+                    </p>
+
+                    <div className="mt-3 space-y-3">
+                      {selectedArtwork.sources.map((source) => (
+                        <a
+                          key={source.url}
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block rounded-xl border border-slate-200 p-4 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                          {source.title} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
               <p className="mt-8 hidden text-xs font-bold text-slate-400 sm:block">
                 Press ESC to close

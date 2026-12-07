@@ -116,53 +116,11 @@ export default function CultureGalleryPage({
     };
   }, [region, config.artRoom]);
 
-  return (
-    <main
-      className="min-h-screen overflow-hidden"
-      style={{
-        backgroundColor: theme.background,
-        color: theme.text,
-      }}
-    >
-      {/* =====================================================
-          TOP NAV
-      ===================================================== */}
+  const galleryAfterHero =
+    presentation?.galleryPlacement === "afterHero";
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 pt-6 sm:px-8">
-        <Link
-          href={backHref}
-          className="text-sm font-black uppercase tracking-[0.14em]"
-          style={{ color: theme.mutedText }}
-        >
-          ← Back to {regionName}
-        </Link>
-
-        <div className="flex gap-2">
-          {theme.palette.slice(0, 4).map((paletteColour) => (
-            <span
-              key={paletteColour}
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: paletteColour }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* =====================================================
-          MAIN CULTURE GALLERY
-      ===================================================== */}
-
-      <div className="px-5 sm:px-8">
-        <CultureGallery
-          regionName={regionName}
-          intro={config.intro}
-          creativeCulture={config.creativeCulture}
-          artRoom={artRoomProjects}
-          theme={theme}
-          presentation={presentation}
-        />
-      </div>
-
+  const galleryInvitation = (
+    <>
       {/* =====================================================
           CLEAR INVITATION
       ===================================================== */}
@@ -276,7 +234,49 @@ export default function CultureGalleryPage({
           </button>
         </div>
       </section>
+    </>
+  );
 
+  const compactInvitation = (
+    <section
+      className="mx-auto mb-8 flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl px-6 py-8 sm:flex-row sm:items-center sm:px-8"
+      style={{ backgroundColor: theme.surface }}
+    >
+      <div>
+        <h2 className="text-2xl font-black sm:text-3xl">
+          Made something? Found something?
+        </h2>
+
+        <p
+          className="mt-2 leading-7"
+          style={{ color: theme.mutedText }}
+        >
+          Share your artwork or something that inspired you.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setShowSubmission(true)}
+        className="inline-flex shrink-0 items-center gap-3 rounded-full px-6 py-4 font-black shadow-md transition-transform hover:scale-105"
+        style={{
+          backgroundColor: colour(0),
+          color: "#ffffff",
+        }}
+      >
+        <span className="text-xl">＋</span>
+        Add to the Gallery
+      </button>
+    </section>
+  );
+
+  const activeInvitation =
+    presentation?.invitationStyle === "compact"
+      ? compactInvitation
+      : galleryInvitation;
+
+  const studentGallery = (
+    <>
       {/* =====================================================
           STUDENT / COMMUNITY GALLERY
       ===================================================== */}
@@ -285,7 +285,90 @@ export default function CultureGalleryPage({
         region={region}
         regionName={regionName}
         theme={theme}
+        inspirationFirst={presentation?.inspirationFirst}
+        regionalInspiration={
+          presentation?.showRegionalInspiration
+            ? config.creativeCulture
+            : undefined
+        }
       />
+    </>
+  );
+
+  return (
+    <main
+      className="min-h-screen overflow-hidden"
+      style={{
+        backgroundColor: theme.background,
+        color: theme.text,
+      }}
+    >
+      {/* =====================================================
+          TOP NAV
+      ===================================================== */}
+
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 pt-6 sm:px-8">
+        <Link
+          href={backHref}
+          className="text-sm font-black uppercase tracking-[0.14em]"
+          style={{ color: theme.mutedText }}
+        >
+          ← Back to {regionName}
+        </Link>
+
+        <div className="flex gap-2">
+          {theme.palette.slice(0, 4).map((paletteColour) => (
+            <span
+              key={paletteColour}
+              className="h-2.5 w-2.5 rounded-full"
+              style={{ backgroundColor: paletteColour }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* =====================================================
+          MAIN CULTURE GALLERY
+      ===================================================== */}
+
+      <div className="px-5 sm:px-8">
+        <CultureGallery
+          regionName={regionName}
+          intro={config.intro}
+          creativeCulture={
+            presentation?.showRegionalInspiration
+              ? undefined
+              : config.creativeCulture
+          }
+          artRoom={artRoomProjects}
+          theme={theme}
+          presentation={presentation}
+          afterHero={
+            galleryAfterHero ? (
+              <>
+                {presentation?.invitationStyle === "compact" ? (
+                  <>
+                    {activeInvitation}
+                    {studentGallery}
+                  </>
+                ) : (
+                  <>
+                    {studentGallery}
+                    {activeInvitation}
+                  </>
+                )}
+              </>
+            ) : undefined
+          }
+        />
+      </div>
+
+      {!galleryAfterHero && (
+        <>
+          {activeInvitation}
+          {studentGallery}
+        </>
+      )}
 
       {/* =====================================================
           SUBMISSION OVERLAY

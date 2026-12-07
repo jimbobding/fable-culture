@@ -6,6 +6,10 @@ export type CreativeCultureFeature = {
   image?: string;
   description?: string;
   culturalNote?: string;
+  sources?: {
+    title: string;
+    url: string;
+  }[];
 };
 
 export type ArtRoomExampleImage = {
@@ -61,6 +65,12 @@ export type CultureGalleryConfig = {
 export type CultureGallerySubmissionType = "created" | "discovered";
 
 export type CultureGalleryPresentation = {
+  galleryPlacement?: "afterHero" | "bottom";
+  artRoomPlacement?: "afterHero" | "bottom";
+  showEmptyArtRoom?: boolean;
+  showRegionalInspiration?: boolean;
+  inspirationFirst?: boolean;
+  invitationStyle?: "full" | "compact";
   heroStyle?: "studio" | "poster";
   headingStyle?: "classic" | "stacked";
   imageStyle?: "clean" | "print";
