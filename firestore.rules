@@ -1,0 +1,129 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+      // Flag Museum teacher permissions
+    function isFlagMuseumTeacher() {
+      return request.auth != null
+        && request.auth.uid == "Sq8xZ5SDY3cuE4AkfGM64YSSKPA3";
+    }
+
+    // Private pupil research submissions
+    match /flagContributions/{contributionId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          "regionId",
+          "flagId",
+          "annotationId",
+          "initials",
+          "explanation",
+          "sources",
+          "status",
+          "submittedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "regionId",
+          "flagId",
+          "annotationId",
+          "initials",
+          "explanation",
+          "sources",
+          "status",
+          "submittedAt"
+        ])
+        && request.resource.data.status == "pending"
+        && request.resource.data.regionId is string
+        && request.resource.data.regionId.size() <= 60
+        && request.resource.data.flagId is string
+        && request.resource.data.flagId.size() <= 60
+        && request.resource.data.annotationId is string
+        && request.resource.data.annotationId.size() <= 100
+        && request.resource.data.initials is string
+        && request.resource.data.initials.matches('^[A-Z]{2,4}$')
+        && request.resource.data.explanation is string
+        && request.resource.data.explanation.size() > 0
+        && request.resource.data.explanation.size() <= 2000
+        && request.resource.data.sources is string
+        && request.resource.data.sources.size() > 0
+        && request.resource.data.sources.size() <= 2000
+        && request.resource.data.submittedAt == request.time;
+
+      allow read, update, delete: if isFlagMuseumTeacher();
+    }
+
+    // Public approved museum explanations
+    match /flagExplanations/{explanationId} {
+      allow read: if true;
+      allow create, update, delete: if isFlagMuseumTeacher();
+    }
+
+    match /regionFacts/{factId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /gallerySubmissions/{submissionId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /timelineSubmissions/{docId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /resourceSubmissions/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /createYourLookSubmissions/{submissionId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /cultureKitchenSubmissions/{submissionId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /cultureGallerySubmissions/{submissionId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /deepDiveSubmissions/{submissionId} {
+      allow create: if request.resource.data.status == "pending";
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // East Asia at Fable + future regions
+    match /regionAtFable/{activityId} {
+      allow create: if true;
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+      match /cultureGalleryArtRoom/{projectId} {
+  allow read: if true;
+  allow create: if true;
+  allow update: if true;
+  allow delete: if true;
+}
+  }
+
+}
