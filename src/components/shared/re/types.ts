@@ -26,6 +26,22 @@ export type REHero = {
    BELIEF / WORLDVIEW EXPLORER
 ========================================================= */
 
+export type REReligionId =
+  | "christianity"
+  | "islam"
+  | "hinduism"
+  | "buddhism"
+  | "sikhism"
+  | "judaism";
+
+export type REBeliefGroup = {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  beliefIds: string[];
+};
+
 export type REBelief = {
   id: string;
   title: string;
@@ -40,6 +56,10 @@ export type REBelief = {
   importantNote?: string;
 
   places?: string[];
+
+  resourceBoxId?: REReligionId;
+
+  sources?: RESource[];
 };
 
 /* =========================================================
@@ -179,6 +199,11 @@ export type REConfig = {
   hero: REHero;
 
   beliefs: REBelief[];
+
+  beliefGroups?: REBeliefGroup[];
+
+  showResourceBoxes?: boolean;
+  resourceBoxIds?: REReligionId[];
 
   enquiries: REEnquiry[];
 

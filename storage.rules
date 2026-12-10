@@ -1,6 +1,41 @@
 service firebase.storage {
   match /b/{bucket}/o {
 
+    // R.E. teacher permissions
+    function isRETeacher() {
+      return (request.auth != null
+        && request.auth.uid == "Sq8xZ5SDY3cuE4AkfGM64YSSKPA3")
+        || (
+          request.auth != null
+          && request.auth.uid == "fable-admin"
+          && request.auth.token.fableAdmin == true
+          && request.auth.token.adminExpiresAt > request.time.toMillis()
+        );
+    }
+
+    // Validate R.E. artefact photographs
+    function isValidREImage() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 15 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Private pending R.E. photographs
+    match /re-artefacts/pending/{artefactId} {
+      allow create: if isValidREImage();
+      allow read, delete: if isRETeacher();
+      allow update: if false;
+    }
+
+    // Public approved R.E. photographs
+    match /re-artefacts/published/{artefactId} {
+      allow read: if true;
+      allow create, update: if isRETeacher()
+        && isValidREImage();
+      allow delete: if isRETeacher();
+    }
+
     match /student-uploads/{allPaths=**} {
       allow read: if true;
       allow write: if request.resource != null

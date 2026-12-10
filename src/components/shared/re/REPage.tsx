@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { REConfig } from "./types";
 import REBeliefExplorer from "./REBeliefExplorer";
 import REEnquiry from "./REEnquiry";
+import REResourceBoxes from "./REResourceBoxes";
 
 type REPageProps = {
   config: REConfig;
@@ -13,6 +14,10 @@ type REPageProps = {
 
 export default function REPage({ config }: REPageProps) {
   const { hero, theme } = config;
+
+  if (config.region === "oceania") {
+    return <EditorialREPage config={config} />;
+  }
 
   return (
     <main
@@ -160,8 +165,220 @@ export default function REPage({ config }: REPageProps) {
       {/* =====================================================
           COMPONENTS WILL SLOT IN HERE
       ===================================================== */}
-      <REBeliefExplorer beliefs={config.beliefs} theme={theme} />
+      {config.beliefGroups && config.beliefGroups.length > 0 ? (
+        config.beliefGroups.map((group) => (
+          <REBeliefExplorer
+            key={group.id}
+            beliefs={config.beliefs.filter((belief) =>
+              group.beliefIds.includes(belief.id)
+            )}
+            theme={theme}
+            eyebrow={group.eyebrow}
+            title={group.title}
+            intro={group.intro}
+          />
+        ))
+      ) : (
+        <REBeliefExplorer beliefs={config.beliefs} theme={theme} />
+      )}
+
       <REEnquiry enquiries={config.enquiries} theme={theme} />
+
+      {config.showResourceBoxes && (
+        <REResourceBoxes
+          theme={theme}
+          religionIds={config.resourceBoxIds}
+        />
+      )}
+
+      {config.sources && config.sources.length > 0 && (
+        <section className="px-6 py-16 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-7xl">
+            <p
+              className="text-xs font-black uppercase tracking-[0.3em]"
+              style={{ color: theme.secondary }}
+            >
+              Continue your discovery
+            </p>
+
+            <h2 className="mt-4 text-4xl font-black sm:text-5xl">
+              Discover more.
+            </h2>
+
+            <p
+              className="mt-6 max-w-2xl text-base leading-8"
+              style={{ color: theme.mutedText }}
+            >
+              Explore these educational resources to learn more
+              about belief, religion, culture and identity.
+            </p>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {config.sources.map((source) => (
+                <a
+                  key={source.href}
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block border p-6 transition hover:shadow-md"
+                  style={{
+                    backgroundColor: theme.surface,
+                    borderColor: theme.secondary,
+                  }}
+                >
+                  <h3 className="text-lg font-black">
+                    {source.label} ↗
+                  </h3>
+
+                  {source.organisation && (
+                    <p
+                      className="mt-3 text-sm"
+                      style={{ color: theme.mutedText }}
+                    >
+                      {source.organisation}
+                    </p>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
+
+
+function EditorialREPage({ config }: REPageProps) {
+  const { hero, theme } = config;
+
+  return (
+    <main className="min-h-screen bg-[#F7F1E5] text-[#392D24]">
+      <header className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+        <Link
+          href={config.backHref}
+          className="text-sm font-semibold text-[#98613D] hover:underline"
+        >
+          ← Back to {config.regionName}
+        </Link>
+
+        <div className="mt-6 grid items-center gap-8 lg:grid-cols-2">
+          <div className="py-6">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#98613D]">
+              {config.regionName} · Religion &amp; Worldviews
+            </p>
+
+            <h1 className="mt-5 font-serif text-5xl leading-tight sm:text-6xl">
+              Belief, culture
+              <br />
+              &amp; identity.
+            </h1>
+
+            <p className="mt-6 max-w-lg text-lg leading-8 text-[#67584B]">
+              {hero.intro}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-5">
+              <a
+                href="#regional-beliefs"
+                className="rounded-full bg-[#253E42] px-6 py-3 font-semibold text-white"
+              >
+                Explore beliefs
+              </a>
+
+              {config.showResourceBoxes && (
+                <a
+                  href="#re-resource-boxes"
+                  className="px-2 py-3 font-semibold text-[#98613D] underline underline-offset-4"
+                >
+                  Visit our resource boxes →
+                </a>
+              )}
+            </div>
+          </div>
+
+          <figure>
+            <div className="relative aspect-[5/4] overflow-hidden rounded-t-[45%]">
+              <Image
+                src={hero.image}
+                alt={hero.imageAlt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-[#67584B]">
+              {hero.imageAlt}
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div id="regional-beliefs" className="scroll-mt-24">
+        {config.beliefGroups?.map((group) => (
+          <REBeliefExplorer
+            key={group.id}
+            beliefs={config.beliefs.filter((belief) =>
+              group.beliefIds.includes(belief.id)
+            )}
+            theme={theme}
+            eyebrow={group.eyebrow}
+            title={group.title}
+            intro={group.intro}
+            editorial
+          />
+        ))}
+      </div>
+
+      {config.showResourceBoxes && (
+        <REResourceBoxes
+          theme={theme}
+          religionIds={config.resourceBoxIds}
+        />
+      )}
+
+      {config.enquiries.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 py-10 sm:px-10">
+          <details className="border-y border-[#C7AF8D] py-6">
+            <summary className="cursor-pointer font-serif text-2xl">
+              Something to think about
+            </summary>
+
+            <p className="mt-4 text-lg leading-7 text-[#67584B]">
+              {hero.enquiryQuestion}
+            </p>
+
+            <REEnquiry
+              enquiries={config.enquiries}
+              theme={theme}
+              compact
+            />
+          </details>
+        </section>
+      )}
+
+      {config.sources && config.sources.length > 0 && (
+        <footer className="mx-auto max-w-7xl px-6 py-10 sm:px-10">
+          <h2 className="font-serif text-2xl">
+            Further reading
+          </h2>
+
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+            {config.sources.map((source) => (
+              <a
+                key={source.href}
+                href={source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-[#98613D] underline underline-offset-4"
+              >
+                {source.label} ↗
+              </a>
+            ))}
+          </div>
+        </footer>
+      )}
     </main>
   );
 }

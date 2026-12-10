@@ -55,6 +55,73 @@ service cloud.firestore {
       allow create, update, delete: if isFlagMuseumTeacher();
     }
 
+    // R.E. teacher permissions
+    function isRETeacher() {
+      return (isFlagMuseumTeacher())
+        || (
+          request.auth != null
+          && request.auth.uid == "fable-admin"
+          && request.auth.token.fableAdmin == true
+          && request.auth.token.adminExpiresAt > request.time.toMillis()
+        );
+    }
+
+    // Private R.E. artefact submissions
+    match /reArtefactSubmissions/{artefactId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          "religionId",
+          "title",
+          "description",
+          "sources",
+          "question",
+          "storagePath",
+          "status",
+          "submittedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "religionId",
+          "title",
+          "description",
+          "sources",
+          "question",
+          "storagePath",
+          "status",
+          "submittedAt"
+        ])
+        && request.resource.data.religionId in [
+          "christianity",
+          "islam",
+          "hinduism",
+          "buddhism",
+          "sikhism",
+          "judaism"
+        ]
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 1000
+        && request.resource.data.sources is string
+        && request.resource.data.sources.size() > 0
+        && request.resource.data.sources.size() <= 2000
+        && request.resource.data.question is string
+        && request.resource.data.question.size() <= 500
+        && request.resource.data.storagePath ==
+          "re-artefacts/pending/" + artefactId
+        && request.resource.data.status == "pending"
+        && request.resource.data.submittedAt == request.time;
+
+      allow read, update, delete: if isRETeacher();
+    }
+
+    // Public approved R.E. artefacts
+    match /reArtefacts/{artefactId} {
+      allow read: if true;
+      allow create, update, delete: if isRETeacher();
+    }
+
     match /regionFacts/{factId} {
       allow create: if request.resource.data.status == "pending";
       allow read: if true;

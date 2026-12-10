@@ -8,9 +8,10 @@ import type { REEnquiry as REEnquiryType, RETheme } from "./types";
 type REEnquiryProps = {
   enquiries: REEnquiryType[];
   theme: RETheme;
+  compact?: boolean;
 };
 
-export default function REEnquiry({ enquiries, theme }: REEnquiryProps) {
+export default function REEnquiry({ enquiries, theme, compact = false }: REEnquiryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
 
@@ -27,7 +28,7 @@ export default function REEnquiry({ enquiries, theme }: REEnquiryProps) {
 
   return (
     <section
-      className="px-6 py-20 sm:px-8 lg:px-10"
+      className={compact ? "py-8" : "px-6 py-20 sm:px-8 lg:px-10"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
       <div className="mx-auto max-w-7xl">
@@ -94,7 +95,7 @@ export default function REEnquiry({ enquiries, theme }: REEnquiryProps) {
         =================================================== */}
 
         <div
-          className="overflow-hidden border"
+          className={compact ? "overflow-hidden rounded-xl" : "overflow-hidden border"}
           style={{
             backgroundColor: theme.surface,
             borderColor: theme.secondary,
@@ -103,7 +104,7 @@ export default function REEnquiry({ enquiries, theme }: REEnquiryProps) {
           <div className="grid lg:grid-cols-[1.08fr_0.92fr]">
             {/* IMAGE */}
 
-            <div className="relative min-h-[420px] lg:min-h-[700px]">
+            <div className={compact ? "relative min-h-[260px]" : "relative min-h-[420px] lg:min-h-[700px]"}>
               <Image
                 src={active.image}
                 alt={active.imageAlt}
@@ -130,7 +131,7 @@ export default function REEnquiry({ enquiries, theme }: REEnquiryProps) {
 
             {/* ENQUIRY PANEL */}
 
-            <div className="flex min-h-[600px] flex-col p-7 sm:p-10 lg:p-12">
+            <div className={compact ? "flex flex-col p-6" : "flex min-h-[600px] flex-col p-7 sm:p-10 lg:p-12"}>
               {/* LOOK */}
 
               <div>

@@ -1,9 +1,11 @@
 "use client";
 
+import { adminLogout } from "@/app/lib/adminLogout";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
-import { db } from "@/firebaseConfig";
+import { db, auth } from "@/firebaseConfig";
 
 const adminPages = [
   {
@@ -79,6 +81,14 @@ const adminPages = [
     collectionName: null,
     icon: "🏛️",
   },
+  {
+    title: "R.E. Artefact Manager",
+    href: "/admin/re-artefacts",
+    description:
+      "Review pupil discoveries, approve religious artefacts and manage our shared R.E. collection.",
+    collectionName: "reArtefactSubmissions",
+    icon: "📚",
+  },
 ];
 
 type PendingCounts = Record<string, number>;
@@ -90,6 +100,11 @@ export default function AdminPage() {
 
   useEffect(() => {
     const unsubscribeFunctions: Array<() => void> = [];
+
+    let active = true;
+
+    void auth.authStateReady().then(() => {
+    if (!active) return;
 
     for (const page of adminPages) {
       if (!page.collectionName) continue;
@@ -132,7 +147,10 @@ export default function AdminPage() {
       unsubscribeFunctions.push(unsubscribe);
     }
 
+    });
+
     return () => {
+      active = false;
       unsubscribeFunctions.forEach((unsubscribe) => unsubscribe());
     };
   }, []);
@@ -152,11 +170,7 @@ export default function AdminPage() {
       errors.includes(page.collectionName!),
   );
 
-  const handleLogout = () => {
-    document.cookie = "fable-auth=; path=/; max-age=0";
-    document.cookie = "fable-admin=; path=/; max-age=0";
-    window.location.href = "/";
-  };
+  const handleLogout = adminLogout;
 
   return (
     <main className="min-h-screen bg-slate-50 px-6 py-12">

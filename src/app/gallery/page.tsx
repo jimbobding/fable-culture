@@ -1,5 +1,7 @@
 "use client";
 
+import { adminLogout } from "@/app/lib/adminLogout";
+
 import Link from "next/link";
 
 import DrummingGallery from "@/app/africa/gallery/components/DrummingGallery";
@@ -11,11 +13,7 @@ const galleryComponents = [DrummingGallery, BlackHistoryGallery, JollofGallery];
 export const dynamic = "force-dynamic";
 
 export default function GlobalGalleryPage() {
-  const handleLogout = () => {
-    document.cookie = "fable-auth=; path=/; max-age=0";
-    document.cookie = "fable-admin=; path=/; max-age=0";
-    window.location.href = "/";
-  };
+  const handleLogout = adminLogout;
 
   return (
     <main className="bg-slate-50 px-6 py-12">
@@ -76,9 +74,9 @@ export default function GlobalGalleryPage() {
         <Link
           href="/"
           className="group inline-flex items-center rounded-xl bg-gray-100 px-4 py-2 font-semibold text-gray-800 shadow hover:bg-gray-200 transition"
-          onClick={() => {
-            document.cookie = "fable-auth=; path=/; max-age=0";
-            document.cookie = "fable-admin=; path=/; max-age=0";
+          onClick={(event) => {
+            event.preventDefault();
+            void adminLogout();
           }}
         >
           <span className="mr-2">🏠</span>

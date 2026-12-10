@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import {
+  signInWithCustomToken,
+  setPersistence,
+  browserSessionPersistence,
+} from "firebase/auth";
+import { auth } from "../../firebaseConfig";
 
 export default function PasswordClient() {
   const [input, setInput] = useState("");
@@ -18,17 +24,30 @@ export default function PasswordClient() {
     const cleaned = input.trim();
 
     const sitePassword = process.env.NEXT_PUBLIC_SITE_PASSWORD;
-    const adminPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
-
     // ADMIN LOGIN
-    if (from.startsWith("/admin")) {
-      if (cleaned === adminPassword) {
-        document.cookie = `fable-admin=${cleaned}; path=/; max-age=3600`;
+    if (from === "/admin" || from.startsWith("/admin/")) {
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: cleaned }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.token) {
+          setError(result.error || "Unable to unlock admin.");
+          return;
+        }
+
+        await setPersistence(auth, browserSessionPersistence);
+        await signInWithCustomToken(auth, result.token);
+
         window.location.href = from;
-        return;
+      } catch {
+        setError("Unable to connect. Please try again.");
       }
 
-      setError("Incorrect admin password. Try again.");
       return;
     }
 

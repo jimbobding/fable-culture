@@ -2468,7 +2468,6 @@ The Flag Museum is functionally demonstrated and committed. This milestone does 
 
 Do not merge into production without explicit approval and appropriate security review.
 
-
 ## Development Update — 7 December 2026 — Oceania Art
 
 **Last updated:** 2026-12-07
@@ -2502,11 +2501,13 @@ This pathway is the source of truth for regional curriculum development.
 ### Reusable Art architecture
 
 Shared functionality:
+
 - src/components/shared/culture-gallery/
 - src/app/lib/cultureGalleryArtRoom.ts
 - src/app/admin/culture-gallery/art-room/page.tsx
 
 Oceania-specific configuration:
+
 - src/data/oceania/cultureGallery/cultureGallery.ts
 - src/app/oceania/culture-gallery/page.tsx
 
@@ -2558,3 +2559,131 @@ excluded from the Art milestone.
 Art development is complete for the current milestone.
 The next conversation should focus on Oceania R.E.,
 starting with inspection of the existing reusable components.
+
+## Mandatory Development Rules — Reuse, Consistency and Accountability
+
+**Established architecture must be the starting point for all new development.**
+
+Before implementing any new feature:
+
+- Inspect the existing repository for equivalent functionality.
+- Identify existing components, utilities, types, services and administrative tools that can be reused.
+- Follow established naming conventions, folder structures, data flows and user experiences.
+- Extend existing functionality rather than recreating it.
+- Keep reusable functionality separate from region-specific content.
+
+### Architectural changes
+
+Do not introduce new authentication systems, dependencies, infrastructure, database patterns or development workflows without first:
+
+1. Explaining why the existing approach is insufficient.
+2. Identifying the benefits, risks and additional work.
+3. Obtaining Jimmy's approval.
+
+Genuine security concerns must be raised, but must not silently turn a feature into a wider architectural redevelopment.
+
+### File management
+
+Before creating a new file, establish whether an existing file can fulfil the same purpose.
+
+Regularly check for:
+
+- Duplicate components and functionality.
+- Redundant or unused files.
+- Superseded implementations.
+- Unnecessary dependencies.
+- Inconsistent regional implementations.
+- Temporary testing code and configuration.
+- Unnecessary complexity.
+
+Never delete files without checking their references and obtaining approval.
+
+### Regular development reviews
+
+Every five development steps, review the work completed against the existing architecture.
+
+At the end of every feature, audit all files created and modified during that feature.
+
+Before every development handover, confirm:
+
+- What was created and why.
+- What existing functionality was reused.
+- Whether any functionality was duplicated.
+- Whether temporary files or dependencies remain.
+- What has actually been tested.
+- Whether any architectural decisions remain unresolved.
+
+### Handover requirements
+
+These instructions must be explicitly carried into every new development chat.
+
+The next developer must read the master project context and inspect relevant existing implementations before writing new code.
+
+The objective is to develop one coherent, maintainable Fable Culture platform — not a collection of independently built regional websites.
+
+
+## 2026-12-10 — Oceania R.E. milestone and architectural review
+
+### Completed and locally tested
+
+- Oceania R.E. chapter and regional belief content.
+- Interactive religious resource boxes.
+- Shared religious artefact submission and gallery system.
+- Photograph uploads and pupil research submissions.
+- Research sources and further questions.
+- Admin moderation, approval, rejection and published editing.
+- Pending submission editing without publication.
+- Existing dashboard pending-count integration.
+- Direct switching between resource boxes.
+- Single-password admin access restored locally.
+- TypeScript and Git whitespace checks passed.
+
+### Authentication and security — outstanding
+
+- Server-side admin password validation and Firebase custom tokens added.
+- Firebase Admin credentials stored outside the repository.
+- Existing admin middleware restored following a session compatibility issue.
+- Temporary raw-password cookie compatibility remains.
+- Production credentials, secure session handling, login attempt
+  protection and regression testing remain outstanding.
+- Do not deploy these authentication changes to production yet.
+- Existing legacy Firebase permissions require a separate security review.
+- Emulator configuration and troubleshooting changes require cleanup review.
+
+### Mandatory development rules
+
+- Inspect existing implementations before creating new functionality.
+- Reuse existing components, services, utilities, types and admin systems.
+- Do not introduce alternative authentication systems or additional
+  passwords without explicit approval.
+- Architectural changes must be discussed and agreed before implementation.
+- Keep reusable functionality separate from regional content.
+- Review duplication, unnecessary files and architectural consistency
+  every five development steps.
+- Conduct a review at the end of each feature and before chat handovers.
+- Undertake a full repository audit for duplicated, redundant, unused
+  and superseded functionality.
+- Do not remove existing functionality without checking its references
+  and obtaining approval.
+- Distinguish verified functionality from assumptions and planned work.
+
+### Next development priorities
+
+1. Dangerous Oceania interactive experience.
+2. Cooking chapter.
+3. Supplementary cultural deep dives.
+4. Oceania homepage redesign.
+5. Printable resources and final regression testing.
+6. Repository and security audit before production release.
+
+### Six-week SMSC pathway — source of truth
+
+- Week 1: Research
+- Week 2: Flags
+- Week 3: Geography
+- Week 4: Art and Clay Club
+- Week 5: History
+- Week 6: Cooking and R.E.
+
+Dangerous Oceania is a supplementary interactive learning experience,
+not a replacement for any of the six teaching weeks.

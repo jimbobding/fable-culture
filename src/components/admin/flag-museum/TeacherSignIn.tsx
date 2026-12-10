@@ -4,7 +4,13 @@ import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/firebaseConfig";
 
-export default function TeacherSignIn() {
+type TeacherSignInProps = {
+  description?: string;
+};
+
+export default function TeacherSignIn({
+  description = "Sign in with your authorised teacher account to review Flag Museum contributions.",
+}: TeacherSignInProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -34,8 +40,7 @@ export default function TeacherSignIn() {
       <h2 className="text-2xl font-bold text-stone-900">Teacher sign-in</h2>
 
       <p className="mt-3 text-sm text-stone-600">
-        Sign in with your authorised teacher account to review Flag Museum
-        contributions.
+        {description}
       </p>
 
       <form onSubmit={handleSignIn} className="mt-6 space-y-5">
