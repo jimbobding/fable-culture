@@ -74,7 +74,8 @@ export type JourneyVisualStyle =
   | "river"
   | "forest"
   | "city"
-  | "trail";
+  | "trail"
+  | "outback";
 
 /* =========================================================
    THEME
@@ -121,6 +122,8 @@ export type JourneyBaseStop = {
   text?: string;
 
   marker?: string;
+  photo?: { src: string; alt: string; caption?: string };
+  reading?: { label: string; href: string };
 };
 
 /* =========================================================

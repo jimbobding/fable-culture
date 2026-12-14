@@ -19,6 +19,20 @@ export default function JourneyPath({ theme, visualStyle = "default" }: Props) {
     trail  = expedition path
   */
 
+  if (visualStyle === "outback") {
+    const route = "M250 0 C390 90 410 180 290 280 L180 400 Q70 520 200 650 C390 780 390 900 260 1010 L120 1130 Q65 1270 245 1400 C430 1510 390 1640 250 1740 L155 1850 Q80 1980 245 2100 Q380 2250 250 2400";
+    return (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[30%] max-w-[420px] -translate-x-1/2">
+        <svg viewBox="0 0 500 2400" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+          <path d={route} fill="none" stroke={theme.pathDark} strokeWidth="116" strokeLinecap="round" opacity="0.28" />
+          <path d={route} fill="none" stroke={theme.path} strokeWidth="94" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={route} fill="none" stroke={theme.pathLight} strokeWidth="64" strokeLinecap="round" />
+          <path d={route} fill="none" stroke={theme.pathDark} strokeWidth="9" strokeDasharray="5 30" strokeLinecap="round" opacity="0.65" />
+        </svg>
+      </div>
+    );
+  }
+
   if (visualStyle === "river") {
     return (
       <div

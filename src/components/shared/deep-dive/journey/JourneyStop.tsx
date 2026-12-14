@@ -147,6 +147,15 @@ function StopHeading({
         </div>
       </div>
 
+      {stop.photo && (
+        <figure className="mt-5 overflow-hidden rounded-xl">
+          <img src={stop.photo.src} alt={stop.photo.alt} loading="lazy" className="aspect-video w-full object-cover" />
+          {stop.photo.caption && <figcaption className="mt-2 text-xs leading-5" style={{ color: theme.mutedText }}>{stop.photo.caption}</figcaption>}
+        </figure>
+      )}
+      {stop.reading && (
+        <a href={stop.reading.href} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold underline" style={{ color: theme.primary }}>{stop.reading.label} ↗</a>
+      )}
       {stop.text && (
         <p
           className="mt-5 text-base leading-7 sm:text-lg"
