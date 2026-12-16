@@ -52,7 +52,7 @@ export default function CultureKitchen({
       </div>
 
       {/* DISH GRID */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 kitchen-dish-list">
         {dishes.map((dish, index) => {
           const cardAccent = index % 2 === 0 ? theme.primary : theme.secondary;
 
@@ -81,11 +81,11 @@ export default function CultureKitchen({
                 className="relative h-56 overflow-hidden"
                 style={{ backgroundColor: theme.surfaceAlt }}
               >
-                <img
+                {dish.image ? (<img
                   src={dish.image}
                   alt={dish.name}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                />
+                />) : <div className="flex h-full min-h-56 items-center justify-center text-6xl" aria-label="Recipe photograph coming soon">🍽️</div>}
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
 
@@ -172,11 +172,11 @@ export default function CultureKitchen({
 
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-[360px] overflow-hidden">
-              <img
+              {selectedDish.image ? (<img
                 src={selectedDish.image}
                 alt={selectedDish.name}
                 className="absolute inset-0 h-full w-full object-cover"
-              />
+              />) : <div className="flex h-full min-h-56 items-center justify-center text-6xl" aria-label="Recipe photograph coming soon">🍽️</div>}
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </div>

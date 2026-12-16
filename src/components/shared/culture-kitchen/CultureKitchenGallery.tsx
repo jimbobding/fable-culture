@@ -80,11 +80,11 @@ export default function CultureKitchenGallery({ region, theme }: Props) {
       <div className="text-center">
         <p className="text-xs font-black uppercase tracking-widest"
           style={{ color: theme.tertiary }}>
-          🍴 Created by us
+          {region === "oceania" ? "Created by us" : "🍴 Created by us"}
         </p>
         <h2 className="mt-3 text-3xl font-black sm:text-4xl"
           style={{ color: theme.text }}>
-          Made in our Culture Kitchen
+          {region === "oceania" ? "From our kitchen to yours" : "Made in our Culture Kitchen"}
         </h2>
         <p className="mt-3" style={{ color: theme.mutedText }}>
           Explore our dishes and open each recipe to find out more.
@@ -92,18 +92,22 @@ export default function CultureKitchenGallery({ region, theme }: Props) {
       </div>
 
       {creations.length === 0 ? (
-        <div className="rounded-2xl border border-dashed p-8 text-center"
+        <div className="rounded-2xl border border-dashed p-8 text-center kitchen-community-empty"
           style={{
             borderColor: theme.border,
             backgroundColor: theme.surfaceAlt
           }}>
-          <p className="text-4xl">🍽️</p>
+          {region === "oceania" ? (<svg className="kitchen-community-plate" viewBox="0 0 280 100" aria-hidden="true" focusable="false">
+  <circle cx="140" cy="50" r="43" fill="#FFF4DF" stroke="#173B30" strokeWidth="2" />
+  <circle cx="140" cy="50" r="32" fill="none" stroke="#E72D78" strokeWidth="3" strokeDasharray="4 5" />
+  <path d="M84 15 V38 Q84 50 95 50 V86 M95 15 V38 M106 15 V38 Q106 50 95 50 M196 15 Q174 44 196 54 V86 Z" fill="none" stroke="#173B30" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+</svg>) : <p className="text-4xl">🍽️</p>}
           <h3 className="mt-3 text-xl font-black"
             style={{ color: theme.text }}>
-            Nothing here yet...
+            {region === "oceania" ? "Room at the table" : "Nothing here yet..."}
           </h3>
           <p className="mt-2" style={{ color: theme.mutedText }}>
-            Our approved recipes will appear here.
+            {region === "oceania" ? "Our own recipes and creations will find their home here." : "Our approved recipes will appear here."}
           </p>
         </div>
       ) : (

@@ -5,7 +5,7 @@ import Link from "next/link";
 import CultureKitchen from "./CultureKitchen";
 import CultureKitchenSubmissionForm from "./CultureKitchenSubmissionForm";
 import CultureKitchenGallery from "./CultureKitchenGallery";
-import type { CultureKitchenDish, CultureKitchenTheme } from "./types";
+import type { CultureKitchenDish, CultureKitchenTheme, CultureKitchenIngredient } from "./types";
 
 type Props = {
   region: string;
@@ -14,6 +14,7 @@ type Props = {
 
   dishes: CultureKitchenDish[];
   countries: string[];
+  ingredients?: CultureKitchenIngredient[];
 
   theme: CultureKitchenTheme;
 
@@ -27,6 +28,7 @@ export default function CultureKitchenPage({
   backHref,
   dishes,
   countries,
+  ingredients = [],
   theme,
   title,
   intro,
@@ -35,7 +37,7 @@ export default function CultureKitchenPage({
 
   return (
     <main
-      className="relative min-h-screen overflow-hidden"
+      className={`relative min-h-screen overflow-hidden ${region === "oceania" ? "pacific-kitchen" : ""}`}
       style={{
         backgroundColor: theme.background,
         color: theme.text,
@@ -100,6 +102,7 @@ export default function CultureKitchenPage({
 
       <section className="relative px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-20">
+          {region === "oceania" && <div className="pacific-banner"><p className="kitchen-banner-eyebrow">Fable Culture Kitchen</p><span>Oceania</span><p className="kitchen-banner-subtitle">A world of flavour</p><p className="kitchen-banner-tagline">Discover · Cook · Create</p></div>}
           {/* MAIN KITCHEN */}
           <div
             className="rounded-[3rem_2rem_3.5rem_2.2rem] px-2 py-2 sm:px-3 sm:py-3"
@@ -118,8 +121,82 @@ export default function CultureKitchenPage({
             />
           </div>
 
+          {region === "oceania" && <section className="pacific-spotlight cooking-methods" aria-label="Traditional cooking methods">
+            <h2>Traditional Cooking Methods</h2>
+            <p className="mt-3">Discover how communities across Oceania cook and share food using heat from stones.</p>
+            <div className="cooking-method-grid">
+              {[
+  {
+    "slug": "hangi",
+    "name": "Hāngī",
+    "place": "Aotearoa New Zealand",
+    "description": "A Māori method of cooking in an earth oven. Hot stones and trapped steam cook food slowly. Hāngī are still used to feed families and large gatherings.",
+    "alt": "A hāngī pit in New Zealand",
+    "sourceTitle": "Te Ara — Māori foods",
+    "learnUrl": "https://teara.govt.nz/en/maori-foods-kai-maori",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EDC_hangi_2010.jpg",
+    "author": "Sarah Stewart",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "slug": "umu",
+    "name": "Umu",
+    "place": "Samoa",
+    "description": "In Samoa, an umu uses hot volcanic stones above ground. Food such as taro, breadfruit and fish can be cooked with coconut cream and covered with leaves. It is a way for families to share a meal.",
+    "alt": "Hot stones being removed from a Samoan umu",
+    "sourceTitle": "Samoa Tourism — Umu",
+    "learnUrl": "https://www.samoa.travel/experience/foodies/umu/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Umu_in_Samoa_-_removing_rocks.jpeg",
+    "author": "Polynesian Xplorer",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "slug": "lovo",
+    "name": "Lovo",
+    "place": "Fiji",
+    "description": "A lovo uses a pit and heated stones to cook food beneath a covering of leaves and earth. Root vegetables and other foods are enjoyed together at family gatherings and special celebrations.",
+    "alt": "Traditional Fijian lovo containing staple foods",
+    "sourceTitle": "Tourism Fiji — All about lovo",
+    "learnUrl": "https://www.fiji.travel/things-to-do/local-eats/all-about-lovo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lovo.jpg",
+    "author": "Jaejay77",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+].map(method => <article key={method.slug}>
+                <img src={`/images/culture-kitchen/oceania/methods/${method.slug}.jpg`} alt={method.alt} loading="lazy" onError={event => {event.currentTarget.hidden = true;}} />
+                <div className="p-5">
+                  <p className="font-bold">{method.place}</p>
+                  <h3 className="text-3xl font-black mt-2">{method.name}</h3>
+                  <p className="mt-3">{method.description}</p>
+                  <a className="cooking-method-link" href={method.learnUrl} title={method.sourceTitle} target="_blank" rel="noopener noreferrer">Discover more <span aria-hidden="true">↗</span></a>
+                  <p className="cooking-method-credit">
+                    <a href={method.sourceUrl} target="_blank" rel="noopener noreferrer">Photo: {method.author}</a>
+                    {" · "}
+                    <a href={method.licenseUrl} target="_blank" rel="noopener noreferrer">{method.license}</a>
+                    {" · Display cropped"}
+                  </p>
+                </div>
+              </article>)}
+            </div>
+          </section>}
+          {ingredients.length > 0 && <section className="space-y-6 kitchen-ingredients">
+            <h2 className="text-4xl font-black">Check out this ingredient!</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {ingredients.map(item => <details key={item.name} className="rounded-xl border p-5" style={{backgroundColor:theme.surface,borderColor:theme.border}}>
+                <summary className="cursor-pointer text-xl font-black">
+                  {item.image && <img src={item.image} alt={item.name} className="ingredient-photo" onError={event => { event.currentTarget.style.display = "none"; }} />}
+                  <span>{item.name}</span>
+                </summary>
+                <p className="mt-2 font-bold" style={{color:theme.primary}}>{item.region}</p>
+                <p className="mt-3">{item.description}</p>
+              </details>)}
+            </div>
+          </section>}
           {/* SHARE YOUR CREATION */}
-          <section className="mx-auto max-w-5xl">
+          <section className="mx-auto max-w-5xl kitchen-community-share">
             <button
               type="button"
               onClick={() => setShowSubmissionForm((current) => !current)}
@@ -140,12 +217,12 @@ export default function CultureKitchenPage({
               <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-5">
                   <div
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-3xl"
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-3xl kitchen-community-old-icon"
                     style={{
                       backgroundColor: theme.surfaceAlt,
                     }}
                   >
-                    🍽️
+                    {region !== "oceania" && "🍽️"}
                   </div>
 
                   <div>
@@ -155,7 +232,7 @@ export default function CultureKitchenPage({
                         color: theme.primary,
                       }}
                     >
-                      Made something?
+                      {region === "oceania" ? "Food is made to be shared" : "Made something?"}
                     </p>
 
                     <h2
@@ -164,7 +241,7 @@ export default function CultureKitchenPage({
                         color: theme.text,
                       }}
                     >
-                      Share Your Inspired Creation
+                      {region === "oceania" ? "What’s cooking?" : "Share Your Inspired Creation"}
                     </h2>
 
                     <p
@@ -173,9 +250,7 @@ export default function CultureKitchenPage({
                         color: theme.mutedText,
                       }}
                     >
-                      Cooked something inspired by {regionName}? Share your
-                      dish, the story behind it and a photo with the Culture
-                      Kitchen.
+                      {region === "oceania" ? "Made something delicious? Share your recipe and become part of our Oceania cookbook." : `Cooked something inspired by ${regionName}? Share your dish, the story behind it and a photo with the Culture Kitchen.`}
                     </p>
                   </div>
                 </div>
@@ -186,7 +261,7 @@ export default function CultureKitchenPage({
                     color: theme.primary,
                   }}
                 >
-                  {showSubmissionForm ? "Close" : "Open form"}
+                  {showSubmissionForm ? "Close" : region === "oceania" ? "Add your creation" : "Open form"}
 
                   <span
                     className={`text-xl transition-transform duration-300 ${
@@ -197,6 +272,12 @@ export default function CultureKitchenPage({
                   </span>
                 </div>
               </div>
+              {region === "oceania" && (<svg className="kitchen-community-flower" viewBox="0 0 130 140" aria-hidden="true" focusable="false">
+  <g transform="translate(65 70)">
+    {[0, 72, 144, 216, 288].map(angle => <ellipse key={angle} cy="-32" rx="23" ry="35" fill="#E72D78" transform={`rotate(${angle})`} />)}
+    <circle r="17" fill="#F47C27" /><circle r="7" fill="#FFF4DF" />
+  </g>
+</svg>)}
             </button>
 
             {showSubmissionForm && (
@@ -212,7 +293,7 @@ export default function CultureKitchenPage({
 
           {/* APPROVED CREATIONS */}
           <div
-            className="rounded-[3.2rem_2.1rem_2.8rem_2.4rem] px-2 py-2 sm:px-3 sm:py-3"
+            className="rounded-[3.2rem_2.1rem_2.8rem_2.4rem] px-2 py-2 sm:px-3 sm:py-3 kitchen-community-gallery"
             style={{
               backgroundColor: `${theme.surface}45`,
             }}

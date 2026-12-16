@@ -154,6 +154,16 @@ export const journeyThroughCountry: JourneyConfig = {
       }
     },
     {
+      "id": "listen-dawn",
+      "type": "ambient",
+      "title": "Listen to Kakadu at dawn",
+      "text": "A field recording from Kakadu National Park.",
+      "audioSrc": "/audio/oceania/deep-dives/journey-through-country/kakadu-dawn.mp3",
+      "marker": "🎧",
+      "buttonLabel": "Listen",
+      "prompt": "What can you hear?"
+    },
+    {
       "id": "many-peoples",
       "type": "fact",
       "title": "Many peoples, many languages",
@@ -165,6 +175,14 @@ export const journeyThroughCountry: JourneyConfig = {
         "label": "Explore the AIATSIS map",
         "href": "https://aiatsis.gov.au/explore/map-indigenous-australia"
       }
+    },
+    {
+      "id": "journeys",
+      "type": "fact",
+      "title": "Journeys across Country",
+      "marker": "👣",
+      "text": "The English term walkabout has historically been used for journeys by Aboriginal people, including travel connected with learning, family, seasonal movement and cultural responsibilities. It can also be a misleading stereotype. Journeys and their meanings differ between communities; some knowledge is not public. These are purposeful journeys, not simply wandering.",
+      "eyebrow": "Explore Country"
     },
     {
       "id": "landscape",
@@ -197,7 +215,29 @@ export const journeyThroughCountry: JourneyConfig = {
         "src": "/images/continents/oceania/countries/australia/places/purnululu-bungle-bungles.jpg",
         "alt": "Purnululu sandstone formations",
         "caption": "Purnululu, in the Kimberley region."
-      }
+      },
+      "quiz": [
+        {
+          "prompt": "What might animal tracks tell us?",
+          "options": [
+            "Which animals passed through",
+            "The exact age of a tree",
+            "Tomorrow’s temperature"
+          ],
+          "correct": 0,
+          "explanation": "Tracks can provide clues about animals and their movements."
+        }
+      ]
+    },
+    {
+      "id": "listen-woodland",
+      "type": "ambient",
+      "title": "Listen to Victorian woodland",
+      "text": "Compare the sounds of a different Australian landscape.",
+      "audioSrc": "/audio/oceania/deep-dives/journey-through-country/woodland-birds.ogg",
+      "marker": "🎧",
+      "buttonLabel": "Listen",
+      "prompt": "What can you hear?"
     },
     {
       "id": "water",
@@ -206,7 +246,19 @@ export const journeyThroughCountry: JourneyConfig = {
       "text": "In dry regions, knowledge of water sources and seasonal changes has long been important. Water places can also have cultural significance. Never assume a water source is safe to drink from.",
       "marker": "💧",
       "eyebrow": "Discovery 04",
-      "highlight": "Water connects people, animals and landscapes."
+      "highlight": "Water connects people, animals and landscapes.",
+      "quiz": [
+        {
+          "prompt": "Which clue might suggest water is nearby?",
+          "options": [
+            "Dry stones alone",
+            "Changes in vegetation and animal activity",
+            "The colour of the sky alone"
+          ],
+          "correct": 1,
+          "explanation": "Local vegetation and animal activity can offer clues, but they do not guarantee safe water."
+        }
+      ]
     },
     {
       "id": "foods",
@@ -270,6 +322,31 @@ export const journeyThroughCountry: JourneyConfig = {
       ]
     },
     {
+      "id": "listen-kookaburra",
+      "type": "sound",
+      "title": "Who is calling?",
+      "audioSrc": "/audio/oceania/deep-dives/journey-through-country/kookaburra.ogg",
+      "question": "Which bird makes this call?",
+      "answers": [
+        {
+          "id": "k",
+          "label": "Laughing kookaburra",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "label": "Emu"
+        },
+        {
+          "id": "p",
+          "label": "Penguin"
+        }
+      ],
+      "revealTitle": "Laughing kookaburra",
+      "revealText": "The laughing kookaburra has a distinctive call.",
+      "marker": "🎧"
+    },
+    {
       "id": "tools",
       "type": "reveal",
       "title": "Tools and ingenuity",
@@ -295,6 +372,43 @@ export const journeyThroughCountry: JourneyConfig = {
           "reveal": "Different weaving traditions use locally available fibres.",
           "icon": "🧺"
         }
+      ],
+      "photo": {
+        "src": "/images/continents/oceania/deep-dives/journey-through-country/woven-basket.jpg",
+        "alt": "Woven basket from Queensland",
+        "caption": "Woven basket from Queensland — reference image, permissions review pending."
+      }
+    },
+    {
+      "id": "unaipon",
+      "type": "fact",
+      "title": "David Unaipon (1872–1967)",
+      "text": "A Ngarrindjeri inventor, writer and thinker whose portrait appears on the Australian $50 note.",
+      "marker": "📖",
+      "eyebrow": "Meet the people"
+    },
+    {
+      "id": "coolamon",
+      "type": "fact",
+      "title": "Carrying vessels",
+      "text": "Coolamons are wooden vessels used for carrying various items; forms and uses differ between communities.",
+      "marker": "🪨",
+      "photo": {
+        "src": "/images/continents/oceania/deep-dives/journey-through-country/coolamon.jpg",
+        "alt": "Carrying vessels",
+        "caption": "Carrying vessels — reference image, permissions review pending."
+      },
+      "quiz": [
+        {
+          "prompt": "What could a coolamon be used for?",
+          "options": [
+            "Telling the time",
+            "Making a map",
+            "Carrying food or other items"
+          ],
+          "correct": 2,
+          "explanation": "Coolamons are carrying vessels; their uses vary."
+        }
       ]
     },
     {
@@ -303,7 +417,12 @@ export const journeyThroughCountry: JourneyConfig = {
       "title": "Shelter and home",
       "text": "Shelters have varied with climate, available materials and community practices. Some were made from branches, bark or grasses; rock shelters were also used in some places. Aboriginal people today live in many kinds of homes.",
       "marker": "🏡",
-      "eyebrow": "Discovery 08"
+      "eyebrow": "Discovery 08",
+      "photo": {
+        "src": "/images/continents/oceania/deep-dives/journey-through-country/bark-shelter.jpg",
+        "alt": "Historical photograph of a bark shelter",
+        "caption": "Historical photograph of a bark shelter — reference image, permissions review pending."
+      }
     },
     {
       "id": "seasons",
@@ -316,7 +435,28 @@ export const journeyThroughCountry: JourneyConfig = {
       "reading": {
         "label": "Explore Indigenous weather knowledge",
         "href": "https://www.bom.gov.au/iwk/"
-      }
+      },
+      "quiz": [
+        {
+          "prompt": "Are seasonal calendars identical across Australia?",
+          "options": [
+            "Yes",
+            "No, they reflect local conditions"
+          ],
+          "correct": 1,
+          "explanation": "Different Countries have different seasonal patterns."
+        }
+      ]
+    },
+    {
+      "id": "listen-backyard",
+      "type": "ambient",
+      "title": "Listen to an Australian backyard",
+      "text": "Nature sounds can be heard in everyday places too.",
+      "audioSrc": "/audio/oceania/deep-dives/journey-through-country/bush-ambience.mp3",
+      "marker": "🎧",
+      "buttonLabel": "Listen",
+      "prompt": "What can you hear?"
     },
     {
       "id": "care",
@@ -344,6 +484,18 @@ export const journeyThroughCountry: JourneyConfig = {
           "reveal": "Practices vary by Country and are led by people with appropriate knowledge.",
           "icon": "🔥"
         }
+      ],
+      "quiz": [
+        {
+          "prompt": "Why might specialist-led cultural burning be used?",
+          "options": [
+            "To support healthy habitats",
+            "To burn every tree",
+            "To remove all wildlife"
+          ],
+          "correct": 0,
+          "explanation": "Carefully managed burning can support Country in some places."
+        }
       ]
     },
     {
@@ -355,9 +507,33 @@ export const journeyThroughCountry: JourneyConfig = {
       "eyebrow": "Discovery 11",
       "largeLabel": "ART & COUNTRY",
       "photo": {
-        "src": "/images/continents/oceania/countries/australia/fact-file/aboriginal-rock-art.jpg",
-        "alt": "Aboriginal Australian rock art",
-        "caption": "Existing rock art reference photograph; site and permissions require review."
+        "src": "/images/continents/oceania/deep-dives/journey-through-country/kakadu-rock-art.jpg",
+        "alt": "Rock painting at Kakadu",
+        "caption": "Rock painting at Kakadu — reference image, permissions review pending."
+      },
+      "quiz": [
+        {
+          "prompt": "How should we treat rock art?",
+          "options": [
+            "Touch it to feel the paint",
+            "Copy every design",
+            "Follow local guidance and protect it"
+          ],
+          "correct": 2,
+          "explanation": "Rock art holds cultural knowledge; access and sharing may be restricted."
+        }
+      ]
+    },
+    {
+      "id": "engravings",
+      "type": "fact",
+      "title": "Rock engravings",
+      "text": "Engraving is another form of rock art. Respect local guidance about viewing and sharing images.",
+      "marker": "🪨",
+      "photo": {
+        "src": "/images/continents/oceania/deep-dives/journey-through-country/rock-engravings.jpg",
+        "alt": "Rock engravings",
+        "caption": "Rock engravings — reference image, permissions review pending."
       }
     },
     {
@@ -375,6 +551,34 @@ export const journeyThroughCountry: JourneyConfig = {
       }
     },
     {
+      "id": "bark-art",
+      "type": "fact",
+      "title": "Painting on bark",
+      "text": "Bark painting is one of many distinct Aboriginal artistic traditions.",
+      "marker": "🪨",
+      "photo": {
+        "src": "/images/continents/oceania/deep-dives/journey-through-country/bark-painting.jpg",
+        "alt": "Painting on bark",
+        "caption": "Painting on bark — reference image, permissions review pending."
+      }
+    },
+    {
+      "id": "namatjira",
+      "type": "fact",
+      "title": "Albert Namatjira (1902–1959)",
+      "text": "A Western Arrarnta artist celebrated for watercolour landscapes of Central Australia.",
+      "marker": "📖",
+      "eyebrow": "Meet the people"
+    },
+    {
+      "id": "kngwarray",
+      "type": "fact",
+      "title": "Emily Kam Kngwarray (c. 1910–1996)",
+      "text": "An Anmatyerr artist whose paintings express connections to her Country, Alhalkerre.",
+      "marker": "📖",
+      "eyebrow": "Meet the people"
+    },
+    {
       "id": "today",
       "type": "fact",
       "title": "Living cultures today",
@@ -388,23 +592,77 @@ export const journeyThroughCountry: JourneyConfig = {
       }
     },
     {
-      "id": "reflect",
-      "type": "choice",
-      "title": "What will you remember?",
-      "text": "Choose two things you want to learn more about.",
-      "marker": "💭",
-      "eyebrow": "Discovery 14",
-      "instruction": "Choose two discoveries",
-      "options": [
-        "Languages and Country",
-        "Bush foods",
-        "Tracking",
-        "Art and stories",
-        "Caring for Country",
-        "Aboriginal life today"
+      "id": "freeman",
+      "type": "fact",
+      "title": "Cathy Freeman (born 1973)",
+      "text": "An Aboriginal Australian athlete who won Olympic gold in the 400 metres at Sydney 2000.",
+      "marker": "📖",
+      "eyebrow": "Meet the people",
+      "photo": {
+        "src": "/images/continents/oceania/countries/australia/figures/cathy-freeman.jpg",
+        "alt": "Cathy Freeman (born 1973)",
+        "caption": "Reference photograph — permissions review pending."
+      }
+    },
+    {
+      "id": "journey-challenge",
+      "type": "fact",
+      "title": "Journey Challenge",
+      "marker": "🏆",
+      "eyebrow": "Final challenge",
+      "text": "Put your discoveries to the test. You can try again if you need to.",
+      "quiz": [
+        {
+          "prompt": "What does Country include?",
+          "options": [
+            "Only soil",
+            "Land, waters, relationships and responsibilities",
+            "Only buildings"
+          ],
+          "correct": 1,
+          "explanation": "Country is more than land."
+        },
+        {
+          "prompt": "What could a coolamon be used for?",
+          "options": [
+            "Telling the time",
+            "Making a map",
+            "Carrying food or other items"
+          ],
+          "correct": 2,
+          "explanation": "Coolamons are carrying vessels; their uses vary."
+        },
+        {
+          "prompt": "Are seasonal calendars identical across Australia?",
+          "options": [
+            "Yes",
+            "No, they reflect local conditions"
+          ],
+          "correct": 1,
+          "explanation": "Different Countries have different seasonal patterns."
+        },
+        {
+          "prompt": "How should we treat rock art?",
+          "options": [
+            "Touch it to feel the paint",
+            "Copy every design",
+            "Follow local guidance and protect it"
+          ],
+          "correct": 2,
+          "explanation": "Rock art holds cultural knowledge; access and sharing may be restricted."
+        },
+        {
+          "prompt": "Who won Olympic gold in the 400 metres in Sydney?",
+          "options": [
+            "Cathy Freeman",
+            "Albert Namatjira",
+            "David Unaipon"
+          ],
+          "correct": 0,
+          "explanation": "Cathy Freeman won gold in 2000."
+        }
       ],
-      "maxChoices": 2,
-      "completionText": "Take your discoveries back to your SMSC book. Find out whose Country a particular example comes from."
+      "quizComplete": "Well done! You have completed the Journey Challenge. Keep exploring and learning about Country."
     }
   ]
 };

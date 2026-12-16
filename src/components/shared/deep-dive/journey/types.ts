@@ -122,6 +122,8 @@ export type JourneyBaseStop = {
   text?: string;
 
   marker?: string;
+  quiz?: { prompt: string; options: string[]; correct: number; explanation: string }[];
+  quizComplete?: string;
   photo?: { src: string; alt: string; caption?: string };
   reading?: { label: string; href: string };
 };

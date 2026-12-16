@@ -22,7 +22,7 @@ const routes: Record<string, string | null> = {
   "Outback Expedition": null,
   "Dangerous Wildlife": null,
   "First Peoples": null,
-  "Drag & Drop": null,
+  "Drag & Drop": "/oceania/flag-museum/match-the-flag",
 };
 
 const countries = [
@@ -40,6 +40,75 @@ const countries = [
   { name: "Tonga", flag: "🇹🇴", href: null },
   { name: "Tuvalu", flag: "🇹🇻", href: null },
   { name: "Vanuatu", flag: "🇻🇺", href: null },
+];
+
+const learningPathway = [
+  {
+    week: 1,
+    id: "research",
+    title: "Research",
+    icon: "🔎",
+    description:
+      "Choose a country or island, explore the interactive map and discover its people, places and traditions.",
+    href: "#geography",
+    action: "Start researching",
+    colour: "bg-[#c9dcd3]",
+  },
+  {
+    week: 2,
+    id: "flags",
+    title: "Flags",
+    icon: "🚩",
+    description:
+      "Discover the stories and meanings behind Pacific flags, contribute your research and test your knowledge.",
+    href: "/oceania/flag-museum",
+    action: "Enter the Flag Museum",
+    colour: "bg-[#f0cb94]",
+  },
+  {
+    week: 3,
+    id: "geography-week",
+    title: "Geography",
+    icon: "🗺️",
+    description:
+      "Explore the geography of Oceania, compare maps and discover the scale and diversity of the Pacific.",
+    href: "/oceania/map-comparison",
+    action: "Compare maps",
+    colour: "bg-[#b8d4dd]",
+  },
+  {
+    week: 4,
+    id: "art-week",
+    title: "Art & Clay Club",
+    icon: "🎨",
+    description:
+      "Discover Pacific art, patterns, materials and creative traditions through practical activities.",
+    href: null,
+    action: "Coming soon",
+    colour: "bg-[#e3c9b6]",
+  },
+  {
+    week: 5,
+    id: "history-week",
+    title: "History",
+    icon: "🧭",
+    description:
+      "Embark on a history expedition exploring Pacific voyaging, encounters and different perspectives.",
+    href: "/oceania/history",
+    action: "Begin the expedition",
+    colour: "bg-[#e7aa76]",
+  },
+  {
+    week: 6,
+    id: "cooking-week",
+    title: "Cooking & R.E.",
+    icon: "🥥",
+    description:
+      "Discover Pacific ingredients, food traditions, religions, beliefs and worldviews.",
+    href: null,
+    action: "Coming soon",
+    colour: "bg-[#d7e7d6]",
+  },
 ];
 
 function Wave({
@@ -137,13 +206,12 @@ export default function OceaniaPage() {
             </Link>
             <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
               {[
-                ["Geography", "geography"],
-                ["History", "history"],
-                ["Religion & Culture", "culture"],
-                ["Art", "art"],
-                ["Cooking", "cooking"],
-                ["Science", "science"],
-                ["IT & Games", "digital"],
+                ["Research", "research"],
+                ["Flags", "flags"],
+                ["Geography", "geography-week"],
+                ["Art", "art-week"],
+                ["History", "history-week"],
+                ["Cooking & R.E.", "cooking-week"],
               ].map(([label, id]) => (
                 <a
                   key={id}
@@ -174,6 +242,68 @@ export default function OceaniaPage() {
           </div>
         </div>
         <Wave />
+      </section>
+
+      {/* SIX-WEEK SMSC LEARNING PATHWAY */}
+      <section
+        id="explore"
+        className="scroll-mt-8 bg-[#f4e8d1] px-6 pb-20 pt-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <Eyebrow>Your six-week journey</Eyebrow>
+
+          <h2 className="mt-5 text-5xl font-black uppercase leading-[.95] tracking-tight sm:text-7xl">
+            EXPLORE.
+            <br />
+            <span className="text-[#bd633e]">DISCOVER. CREATE.</span>
+          </h2>
+
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+            Journey across Oceania through six weeks of research,
+            geography, creativity, history and cultural discovery.
+          </p>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {learningPathway.map((item) => (
+              <article
+                key={item.week}
+                id={item.id}
+                className={`flex scroll-mt-8 flex-col rounded-[45px_25px_45px_25px] border-2 border-[#203d3b]/10 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg ${item.colour}`}
+              >
+                <p className="text-xs font-black uppercase tracking-[.25em]">
+                  Week {item.week}
+                </p>
+
+                <span className="mt-5 text-5xl" aria-hidden="true">
+                  {item.icon}
+                </span>
+
+                <h3 className="mt-5 text-3xl font-black">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 flex-1 leading-relaxed">
+                  {item.description}
+                </p>
+
+                <div className="mt-7">
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      className="inline-flex rounded-full bg-[#203d3b] px-6 py-3 text-sm font-black text-white transition hover:-translate-y-1 hover:bg-[#123f49]"
+                    >
+                      {item.action} ↗
+                    </Link>
+                  ) : (
+                    <span className="inline-flex rounded-full border border-[#203d3b]/30 px-6 py-3 text-sm font-bold text-[#203d3b]/60">
+                      {item.action}
+                    </span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* INTRO — FOUR LANDSCAPES */}
@@ -267,8 +397,8 @@ export default function OceaniaPage() {
           </div>
 
           <p className="mt-5 text-center text-sm text-white/70">
-            Explore the countries and islands of Oceania. Interactive country
-            links coming next.
+            Select a country or island to begin your research and discover
+            its people, places and culture.
           </p>
         </div>
       </section>

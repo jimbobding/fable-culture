@@ -1,0 +1,44 @@
+{
+  "hangi": {
+    "filename": "hangi.jpg",
+    "title": "EDC hangi 2010.jpg",
+    "author": "Sarah Stewart",
+    "source": "https://commons.wikimedia.org/wiki/File:EDC_hangi_2010.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/EDC_hangi_2010.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 3264,
+    "height": 1832,
+    "sha256": "f80458d57653ce1457607875c3095acf2713405b7636604e915ed60cfde7d2c3",
+    "changes": "Original JPEG retained; displayed with a CSS crop.",
+    "educationalSource": "https://teara.govt.nz/en/maori-foods-kai-maori"
+  },
+  "umu": {
+    "filename": "umu.jpg",
+    "title": "Umu in Samoa - removing rocks.jpeg",
+    "author": "Polynesian Xplorer",
+    "source": "https://commons.wikimedia.org/wiki/File:Umu_in_Samoa_-_removing_rocks.jpeg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Umu_in_Samoa_-_removing_rocks.jpeg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "00b9d2e914e7b6230408488609447b171553ee6290db5259f5fe9bf0bf1045e7",
+    "changes": "Original JPEG retained; displayed with a CSS crop.",
+    "educationalSource": "https://www.samoa.travel/experience/foodies/umu/"
+  },
+  "lovo": {
+    "filename": "lovo.jpg",
+    "title": "Lovo.jpg",
+    "author": "Jaejay77",
+    "source": "https://commons.wikimedia.org/wiki/File:Lovo.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Lovo.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 4928,
+    "height": 3264,
+    "sha256": "0e29dfdb03cea7737eb013c53b2d41df82b336b47ab1929aa76f0355e2cf6592",
+    "changes": "Original JPEG retained; displayed with a CSS crop.",
+    "educationalSource": "https://www.fiji.travel/things-to-do/local-eats/all-about-lovo"
+  }
+}

@@ -1,0 +1,154 @@
+/* Oceania only: original botanical and geometric decoration. */
+.pacific-kitchen { background:#fff4df !important; color:#173e32 !important; }
+.pacific-kitchen .pacific-banner { position:relative; isolation:isolate; overflow:hidden; border-radius:3rem 2rem 4rem 2rem; background:#079b56; color:#fff; text-align:center; padding:clamp(3rem,8vw,7rem) 1rem; }
+.pacific-banner::before { content:""; position:absolute; inset:0; z-index:-1; background:url('./pacific-pattern.svg') center/cover; }
+.pacific-banner span { display:block; font-size:clamp(3rem,9vw,8rem); font-weight:1000; line-height:.9; letter-spacing:-.065em; text-transform:uppercase; }
+.pacific-banner p { margin-top:1.5rem; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }
+.pacific-kitchen h1 { font-weight:1000; letter-spacing:-.055em; }
+.pacific-kitchen .kitchen-dish-list { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+.pacific-kitchen .kitchen-dish-list > button { --dish:#f4cf38; --ink:#173e32; display:grid; grid-template-columns:1fr; border:0; border-radius:2.5rem 1.6rem 3rem 2rem; padding:1rem; background:var(--dish) !important; box-shadow:none !important; overflow:hidden; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(2n) { --dish:#007fad; --ink:#fff; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(3n) { --dish:#e72d78; --ink:#fff; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(4n) { --dish:#f47c27; --ink:#172f29; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(5n) { --dish:#079b56; --ink:#102e22; }
+.pacific-kitchen .kitchen-dish-list > button > div:first-child { height:clamp(210px,28vw,340px); border-radius:1.8rem 1.2rem 2.4rem 1.4rem; background:#fff4df !important; }
+.pacific-kitchen .kitchen-dish-list > button > div:nth-child(2) { padding:clamp(1rem,3vw,2rem); align-self:center; }
+.pacific-kitchen .kitchen-dish-list > button > div:nth-child(2) :is(h3,p,span) { color:var(--ink) !important; }
+.pacific-kitchen .kitchen-dish-list > button > div:nth-child(2) > div:first-child { display:none; }
+.pacific-kitchen .kitchen-dish-list h3 { font-size:clamp(1.8rem,3.5vw,3.5rem); font-weight:1000; line-height:1; letter-spacing:-.045em; }
+.pacific-kitchen .pacific-spotlight { padding:2rem; background:#f47c27; border-radius:2.5rem 1.5rem 3rem 2rem; }
+.pacific-spotlight h2,.pacific-kitchen .kitchen-ingredients h2 { font-size:clamp(2rem,4vw,3.5rem); font-weight:1000; letter-spacing:-.045em; }
+.pacific-empty { min-height:110px; border:2px dashed #793a14; border-radius:1.5rem; margin-top:1rem; }
+.pacific-kitchen .kitchen-ingredients details { border:0; border-radius:2rem 1.4rem 2.4rem 1.6rem; background:#f4cf38 !important; padding:1.5rem; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(even) { background:#d9eed1 !important; }
+.pacific-kitchen article { border-radius:2rem; overflow:hidden; }
+.pacific-kitchen button:focus-visible,.pacific-kitchen summary:focus-visible { outline:3px solid #172f29; outline-offset:4px; }
+@media(min-width:768px) {
+ .pacific-kitchen .kitchen-dish-list { grid-template-columns:repeat(12,minmax(0,1fr)); gap:2rem; }
+ .pacific-kitchen .kitchen-dish-list > button { grid-column:span 5; }
+ .pacific-kitchen .kitchen-dish-list > button:nth-child(3n+1) { grid-column:1/-1; grid-template-columns:1.3fr 1fr; }
+ .pacific-kitchen .kitchen-dish-list > button:nth-child(3n+2) { grid-column:span 7; }
+ .pacific-kitchen .kitchen-dish-list > button:nth-child(3n) { margin-top:3rem; }
+ .pacific-kitchen .kitchen-dish-list > button:nth-child(4) > div:first-child { grid-column:2; grid-row:1; }
+ .pacific-kitchen .kitchen-dish-list > button:nth-child(4) > div:nth-child(2) { grid-column:1; grid-row:1; }
+}
+@media(prefers-reduced-motion:reduce) { .pacific-kitchen * { transition:none !important; } }
+
+/* Photographic ingredient editorial layout */
+.pacific-kitchen { background:#fff !important; }
+.pacific-kitchen > .pointer-events-none { display:none; }
+.pacific-kitchen .kitchen-ingredients > div { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+.pacific-kitchen .kitchen-ingredients details { padding:1rem; background:#f4cf38 !important; overflow:hidden; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n+2) { background:#007fad !important; color:white; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n) { background:#e72d78 !important; color:#172f29; }
+.pacific-kitchen .kitchen-ingredients summary { display:block; list-style:none; }
+.pacific-kitchen .kitchen-ingredients summary::-webkit-details-marker { display:none; }
+.pacific-kitchen .ingredient-photo { width:100%; height:230px; object-fit:cover; border-radius:2rem 1.4rem 2.6rem 1.6rem; margin-bottom:1rem; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n+2) p { color:white !important; }
+@media(min-width:768px) {
+.pacific-kitchen .kitchen-ingredients > div { grid-template-columns:repeat(12,minmax(0,1fr)); }
+.pacific-kitchen .kitchen-ingredients details { grid-column:span 5; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n+1) { grid-column:span 7; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n+2) { margin-top:3rem; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n) { grid-column:3 / span 8; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n+1) .ingredient-photo { height:340px; }
+}
+
+/* BEGIN LAGOON COLOUR UPDATE */
+.pacific-kitchen {
+  background-color: #004d40 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M-80 0Q80 80 -80 160 M0 0Q160 80 0 160 M80 0Q240 80 80 160' fill='none' stroke='%2339796b' stroke-opacity='.24' stroke-width='2'/%3E%3C/svg%3E") !important;
+  color: #fff4df !important;
+}
+.pacific-kitchen > .pointer-events-none { display: none; }
+.pacific-kitchen h1,
+.pacific-kitchen .kitchen-ingredients h2 { color: #fff4df !important; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(n) {
+  --dish: #ffb45c; --rim: #d96927; --ink: #173b30;
+  border: 3px solid var(--rim) !important;
+  box-shadow: 7px 8px 0 #002f29 !important;
+  background: var(--dish) !important;
+  border-radius: 2.5rem 1.8rem 3rem 2rem;
+}
+.pacific-kitchen .kitchen-dish-list > button:nth-child(4n+2) { --dish:#f7c6d9; --rim:#e72d78; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(4n+3) { --dish:#f6db65; --rim:#e5ac22; }
+.pacific-kitchen .kitchen-dish-list > button:nth-child(4n+4) { --dish:#fff4df; --rim:#079b56; }
+.pacific-kitchen .kitchen-dish-list > button > div:nth-child(2) :is(h3,p,span) { color:#173b30 !important; }
+.pacific-kitchen .kitchen-dish-list > button:hover { box-shadow: 9px 11px 0 #002f29 !important; }
+.pacific-kitchen .kitchen-dish-list > button:focus-visible,
+.pacific-kitchen summary:focus-visible { outline: 3px solid #fff4df; outline-offset: 5px; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(n) {
+  background:#f6db65 !important; color:#173b30 !important;
+  border:3px solid #e5ac22 !important; box-shadow:7px 8px 0 #002f29;
+}
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n+2) { background:#c4e7ee !important; border-color:#007fad !important; }
+.pacific-kitchen .kitchen-ingredients details:nth-child(3n) { background:#f7c6d9 !important; border-color:#e72d78 !important; }
+.pacific-kitchen .kitchen-ingredients details p { color:#173b30 !important; }
+/* Keep text readable on the existing pale content surfaces. */
+.pacific-kitchen .pacific-spotlight { color:#173b30; }
+.pacific-kitchen .pacific-spotlight h2 { color:#173b30 !important; }
+.pacific-kitchen .kitchen-dish-list { padding: 0 9px 12px 0; }
+/* END LAGOON COLOUR UPDATE */
+
+/* Pacific community cookbook */
+.pacific-kitchen .kitchen-community-share { max-width: none; }
+.pacific-kitchen .kitchen-community-share > button { background:#f6db65 !important; border:3px solid #e5ac22; box-shadow:8px 9px 0 #002f29 !important; padding:clamp(1.5rem,4vw,3rem); }
+.pacific-kitchen .kitchen-community-share > button > div:first-child { background:#e72d78 !important; }
+.pacific-kitchen .kitchen-community-share > button h2 { font-size:clamp(2.2rem,5vw,4rem); line-height:1; }
+.pacific-kitchen .kitchen-community-share > button :is(h2,p) { color:#173b30 !important; }
+.pacific-kitchen .kitchen-community-share > button > div:nth-child(2) > div:last-child { background:#173b30; color:white !important; padding:1rem 1.4rem; border-radius:1.2rem; }
+.pacific-kitchen .kitchen-community-gallery { background:transparent !important; }
+.pacific-kitchen .kitchen-community-gallery > section > div:first-child :is(h2,p) { color:#fff4df !important; }
+.pacific-kitchen .kitchen-community-gallery > section > div:first-child h2 { font-size:clamp(2rem,4vw,3.5rem); }
+.pacific-kitchen .kitchen-community-empty { background:#f7c6d9 !important; border:3px solid #e72d78 !important; border-radius:3rem 2rem 3.5rem 2rem; box-shadow:8px 9px 0 #002f29; padding:3rem 1.5rem; }
+.pacific-kitchen .kitchen-community-empty :is(h3,p) { color:#173b30 !important; }
+.pacific-kitchen .kitchen-community-empty h3 { font-size:2rem; }
+.pacific-kitchen .kitchen-community-gallery article { border:3px solid #e5ac22; box-shadow:5px 6px 0 #002f29; }
+.pacific-kitchen .kitchen-community-gallery article:nth-child(even) { border-color:#e72d78; }
+.pacific-kitchen .kitchen-community-share > button:focus-visible { outline:3px solid white; outline-offset:5px; }
+
+/* Original Pacific community illustrations */
+.pacific-kitchen .kitchen-community-old-icon { display:none; }
+.pacific-kitchen .kitchen-community-share > button { display:grid; grid-template-columns:minmax(0,1fr) clamp(90px,16vw,180px); align-items:center; gap:1.5rem; }
+.pacific-kitchen .kitchen-community-share > button > div:nth-child(2) { flex-direction:column; align-items:flex-start; gap:1.5rem; }
+.pacific-kitchen .kitchen-community-share > button > div:nth-child(2) > div:last-child { align-self:flex-start; }
+.pacific-kitchen .kitchen-community-flower { width:100%; height:auto; }
+.pacific-kitchen .kitchen-community-plate { display:block; width:min(280px,100%); height:120px; margin:0 auto 1rem; }
+@media(max-width:540px) {
+ .pacific-kitchen .kitchen-community-share > button { grid-template-columns:minmax(0,1fr) 72px; gap:.5rem; }
+ .pacific-kitchen .kitchen-community-share > button h2 { font-size:clamp(1.7rem,7vw,2.5rem); }
+ .pacific-kitchen .kitchen-community-share > button > div:nth-child(2) > div:last-child { flex-shrink:1; white-space:normal; padding:.8rem; }
+}
+
+.pacific-kitchen .pacific-banner .kitchen-banner-eyebrow { margin:0 0 1.2rem; font-size:clamp(.7rem,1.4vw,1rem); letter-spacing:.28em; }
+.pacific-kitchen .pacific-banner .kitchen-banner-subtitle { margin:1rem 0 0; font-size:clamp(1rem,2.4vw,1.8rem); text-transform:none; letter-spacing:0; }
+.pacific-kitchen .pacific-banner .kitchen-banner-tagline { font-size:clamp(.65rem,1.2vw,.95rem); margin-top:1.3rem; }
+.pacific-kitchen .kitchen-community-share > button > div:first-child { display:none; }
+.pacific-kitchen .kitchen-community-share > button > div:nth-child(2) { width:100%; }
+
+/* Traditional cooking methods */
+.pacific-kitchen .cooking-methods { background:#fff4df; border:3px solid #079b56; box-shadow:8px 9px 0 #002f29; }
+.cooking-method-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1.25rem; margin-top:1.5rem; }
+.cooking-method-grid article { background:#ffb45c; border:3px solid #d96927; box-shadow:5px 6px 0 #002f29; color:#173b30; }
+.cooking-method-grid article:nth-child(2) { background:#f7c6d9; border-color:#e72d78; }
+.cooking-method-grid article:nth-child(3) { background:#f6db65; border-color:#e5ac22; }
+.cooking-method-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.cooking-method-grid img[hidden] { display:none; }
+
+/* Cooking method photo credits and learning links */
+.pacific-kitchen .cooking-method-link {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-top: 1rem; padding: .65rem 1rem; border-radius: 999px;
+  background: #173b30; color: #fff !important; font-weight: 800;
+  text-decoration: none; transition: background .2s ease;
+}
+.pacific-kitchen .cooking-method-link:hover { background: #075e47; }
+.pacific-kitchen .cooking-method-link:focus-visible {
+  outline: 3px solid #173b30; outline-offset: 3px;
+}
+.pacific-kitchen .cooking-method-credit {
+  margin-top: .7rem; font-size: .8rem; line-height: 1.5; color: #173b30;
+}
+.pacific-kitchen .cooking-method-credit a {
+  color: inherit; text-decoration: underline; text-underline-offset: 2px;
+}

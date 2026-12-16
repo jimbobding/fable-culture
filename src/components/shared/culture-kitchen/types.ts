@@ -58,3 +58,5 @@ export type CultureKitchenTheme = {
   featureShadow: string;
   featureHoverShadow: string;
 };
+
+export type CultureKitchenIngredient = { name: string; region: string; description: string; image?: string };

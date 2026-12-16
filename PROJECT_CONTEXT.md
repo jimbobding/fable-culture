@@ -2687,3 +2687,60 @@ The objective is to develop one coherent, maintainable Fable Culture platform â€
 
 Dangerous Oceania is a supplementary interactive learning experience,
 not a replacement for any of the six teaching weeks.
+
+## 2026-12-16 â€” Oceania Deep Dives and Culture Kitchen milestone
+
+### Development completed
+
+**Dangerous Oceania**
+- Interactive wildlife photography expedition.
+- Six habitats and 36 wildlife species.
+- Day and night encounters.
+- Detailed species profiles and geographical distribution.
+- Photograph album organised by habitat.
+- Animated great white shark and encounter audio.
+- Wildlife components designed for reuse in future regions.
+- Wildlife milestone committed as 4dbcf776.
+
+**Journey Through Country**
+- Interactive exploration of Aboriginal Australian cultures.
+- Reuses the existing Amazon journey architecture.
+- Cultural photographs, environmental audio and interactive challenges.
+- Traditional and contemporary connections to Country.
+- Cultural celebration kept distinct from the history of mistreatment.
+
+**First Peoples**
+- Separate nine-chapter historical exhibition.
+- Includes early migration to Australia, colonisation,
+  mistreatment, resistance and continuing cultural identity.
+- Accessible, bite-sized educational content.
+
+**Oceania Culture Kitchen**
+- Reuses existing Culture Kitchen components, submissions,
+  approved recipe gallery and administration.
+- Oceania-specific recipes, ingredients and visual styling.
+- Australian chicken parma included.
+- Traditional cooking methods: Maori hangi, Samoan umu
+  and Fijian lovo.
+- Original photographs, image attribution and educational links.
+- No additional authentication or database systems introduced.
+
+### Remaining development
+
+1. Redesign and complete the Oceania homepage.
+2. Complete printable SMSC classroom resources.
+3. Review mobile layouts and accessibility.
+4. Complete browser and submission regression testing.
+5. Verify wildlife imagery, audio licensing, certificates
+   and cultural content sources.
+6. Complete repository and security audits before production.
+
+### Verification status
+
+Development prototypes have received local feedback.
+Full regression testing remains outstanding.
+Production deployment remains subject to security review
+and explicit approval.
+
+The existing six-week SMSC pathway and mandatory development
+rules remain unchanged.

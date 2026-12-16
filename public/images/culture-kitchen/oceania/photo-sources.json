@@ -1,0 +1,37 @@
+{
+  "chicken-parma": {
+    "source": "https://commons.wikimedia.org/wiki/File:Aussie_Parma.jpg",
+    "file": "public/images/culture-kitchen/oceania/recipes/chicken-parma.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  },
+  "anzac": {
+    "source": "https://commons.wikimedia.org/wiki/File:ANZAC_biscuits_%2814_April_2006%29.jpg",
+    "file": "public/images/culture-kitchen/oceania/recipes/anzac.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  },
+  "kelaguen": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pickled_eggs%2C_daigo%2C_%26_chicken_kelaguen_%283915188142%29.jpg",
+    "file": "public/images/culture-kitchen/oceania/recipes/kelaguen.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  },
+  "spam-musubi": {
+    "source": "https://commons.wikimedia.org/wiki/File:Spam_musubi_dllu.jpg",
+    "file": "public/images/culture-kitchen/oceania/recipes/spam-musubi.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  },
+  "taro": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taro_Roots.jpg",
+    "file": "public/images/culture-kitchen/oceania/ingredients/taro.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  },
+  "breadfruit": {
+    "source": "https://commons.wikimedia.org/wiki/File:FrutaP%C3%A3o.jpg",
+    "file": "public/images/culture-kitchen/oceania/ingredients/breadfruit.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  },
+  "kumara": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kumara.jpg",
+    "file": "public/images/culture-kitchen/oceania/ingredients/kumara.jpg",
+    "changes": "Resized and converted to JPEG if downloaded by installer; see source for author and licence."
+  }
+}

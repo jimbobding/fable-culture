@@ -164,6 +164,7 @@ function StopHeading({
           {stop.text}
         </p>
       )}
+      {stop.quiz?.length ? <JourneyQuiz key={stop.id} stop={stop} theme={theme} /> : null}
     </>
   );
 }
@@ -371,4 +372,21 @@ function ChoiceStop({
       )}
     </CardShell>
   );
+}
+
+
+function JourneyQuiz({ stop, theme }: { stop: SupportedStop; theme: JourneyTheme }) {
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const questions = stop.quiz ?? [];
+  const complete = questions.length > 0 && questions.every((q, i) => answers[i] === q.correct);
+  return <div className="mt-6 grid gap-4" style={{ color: theme.text }}>
+    {questions.map((q, i) => <fieldset key={i} className="rounded-xl border-2 p-3" style={{ borderColor: theme.accent }}>
+      <legend className="px-2 font-bold">{q.prompt}</legend>
+      <div className="grid gap-2">
+        {q.options.map((option, j) => <button key={j} type="button" aria-pressed={answers[i] === j} disabled={answers[i] === q.correct} onClick={() => setAnswers(a => ({ ...a, [i]: j }))} className="rounded-lg border-2 p-3 text-left font-semibold" style={{ borderColor: answers[i] === j ? theme.primary : theme.accent, backgroundColor: answers[i] === j ? theme.accent : theme.surface }}>{option}</button>)}
+      </div>
+      <p aria-live="polite" className="mt-2 text-sm font-semibold">{answers[i] === undefined ? "" : answers[i] === q.correct ? `Correct! ${q.explanation}` : "Not quite. Try another answer."}</p>
+    </fieldset>)}
+    {complete && stop.quizComplete && <p role="status" className="rounded-xl p-4 font-bold" style={{ backgroundColor: theme.accent }}>{stop.quizComplete}</p>}
+  </div>;
 }
