@@ -4,6 +4,21 @@ import { getAuth } from "firebase-admin/auth";
 import { NextResponse } from "next/server";
 import { timingSafeEqual, createHmac } from "node:crypto";
 
+function readFirebaseServiceAccount() {
+  const secret = process.env.FIREBASE_ADMIN_SERVICE_ACCOUNT_JSON;
+  const localPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
+
+  if (!secret && !localPath) {
+    throw new Error("Firebase Admin credentials are not configured.");
+  }
+
+  try {
+    return JSON.parse(secret || readFileSync(localPath!, "utf8"));
+  } catch {
+    throw new Error("Unable to load Firebase Admin credentials.");
+  }
+}
+
 export async function POST(request: Request) {
   const expected = process.env.ADMIN_PASSWORD;
 
@@ -50,12 +65,7 @@ export async function POST(request: Request) {
   try {
     const app = getApps()[0] ?? initializeApp({
       credential: cert(
-        JSON.parse(
-          readFileSync(
-            process.env.GOOGLE_APPLICATION_CREDENTIALS!,
-            "utf8"
-          )
-        )
+        readFirebaseServiceAccount()
       ),
       projectId: "fable-914e1",
     });
