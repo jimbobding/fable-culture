@@ -63,47 +63,44 @@ const continents = [
 ];
 
 /* =========================================================
-   OCTOBER 2026
+   DECEMBER 2026
 ========================================================= */
 
-const octoberAwarenessMonths = [
+const decemberEvents = [
   {
-    title: "🏳️‍🌈 LGBTQ+ History Month",
-    color:
-      "bg-gradient-to-br from-pink-100 via-purple-50 to-blue-100 border-pink-200",
-    labelColor: "text-pink-600",
-    text: "LGBTQ+ History Month is a time to recognise and celebrate the lives, achievements and contributions of LGBTQ+ people throughout history. It’s an opportunity to learn about the struggles for equality, remember the people and communities who helped create change, and celebrate the diversity and resilience of LGBTQ+ communities today. Most importantly, it encourages us to keep learning, listening and building a more inclusive society for everyone.",
+    start: "2026-12-04",
+    end: "2026-12-04",
+    title: "🍪 National Cookie Day",
+    color: "bg-amber-100 border-amber-300",
+    text: "December 4th marks National Cookie Day! Why not bring some cookies to school or organise a baking session with your teachers? It’s a great excuse to enjoy something delicious, practise your baking skills and share your creations with others.",
   },
   {
-    title: "✊🏿 Black History Month",
-    color:
-      "bg-gradient-to-br from-amber-100 via-orange-50 to-yellow-100 border-amber-300",
-    labelColor: "text-amber-700",
-    text: "Black History Month is a time to recognise and celebrate the history, achievements and contributions of Black people and communities. It’s an opportunity to learn about the individuals and movements that have shaped society, acknowledge the challenges and inequalities faced throughout history, and celebrate the rich diversity of Black cultures and experiences today. It encourages us all to learn, reflect and recognise the important role Black communities continue to play in shaping our world.",
+    start: "2026-12-04",
+    end: "2026-12-12",
+    title: "🕎 Hanukkah",
+    color: "bg-blue-100 border-blue-300",
+    text: "Hanukkah, also known as the Festival of Lights, is an eight-day Jewish celebration. It remembers the rededication of the Temple in Jerusalem more than 2,000 years ago. According to Jewish tradition, a small amount of oil that should have lasted just one day miraculously burned for eight days. Jewish families celebrate by lighting candles, sharing food, playing games and spending time together.",
   },
   {
-    title: "🧠 ADHD Awareness Month",
-    color:
-      "bg-gradient-to-br from-cyan-100 via-sky-50 to-indigo-100 border-cyan-200",
-    labelColor: "text-cyan-700",
-    text: "ADHD Awareness Month is a time to increase understanding of Attention Deficit Hyperactivity Disorder (ADHD), challenge misconceptions and reduce the stigma surrounding the condition. ADHD is a neurodevelopmental condition that can affect areas such as attention, impulsivity, activity levels, organisation and emotional regulation, with every person experiencing it differently. The month encourages greater awareness, understanding and acceptance, while recognising the strengths, experiences and contributions of people with ADHD and promoting more inclusive and supportive environments.",
-  },
-];
-
-const octoberEvents = [
-  {
-    start: "2026-10-29",
-    end: "2026-10-29",
-    title: "🐈 National Cat Day",
-    color: "bg-orange-100 border-orange-300",
-    text: "National Cat Day is a chance to celebrate our feline friends and recognise the joy and companionship they bring to our lives. The day encourages people to appreciate cats, raise awareness of responsible pet ownership and highlight the importance of providing animals with safe, loving homes. It’s also an opportunity to learn more about cat welfare, support animal charities and, of course, give our cats some extra attention, treats and cuddles!",
+    start: "2026-12-10",
+    end: "2026-12-10",
+    title: "🌍 International Human Rights Day",
+    color: "bg-emerald-100 border-emerald-300",
+    text: "Human Rights Day celebrates the Universal Declaration of Human Rights, adopted by the United Nations on 10 December 1948. The declaration sets out the basic rights and freedoms that belong to every human being, including the right to live safely, receive an education and be treated equally. It encourages us to think about fairness, respect and how we can protect the rights of others.",
   },
   {
-    start: "2026-10-31",
-    end: "2026-10-31",
-    title: "🎃 Halloween",
-    color: "bg-purple-100 border-purple-300",
-    text: "Halloween is celebrated each year on 31 October and has roots stretching back more than 2,000 years. Its origins can be traced to Samhain, an ancient Celtic festival marking the end of the harvest and the beginning of winter. It was traditionally believed that, on this night, the boundary between the living and the spirit world became thinner. Over time, Samhain traditions blended with Christian observances such as All Hallows’ Eve, the evening before All Saints’ Day, helping shape the Halloween we know today. Modern celebrations include costumes, pumpkins, trick-or-treating and parties, while continuing to reflect the festival’s long history of marking the transition from autumn to winter.",
+    start: "2026-12-14",
+    end: "2026-12-14",
+    title: "🐒 World Monkey Day",
+    color: "bg-lime-100 border-lime-300",
+    text: "World Monkey Day celebrates monkeys and other primates, including apes, lemurs and tarsiers. It is an opportunity to learn about these remarkable animals and the challenges they face, such as habitat loss, climate change and the illegal wildlife trade. How can we help protect our primate friends? Do you have a favourite primate?",
+  },
+  {
+    start: "2026-12-26",
+    end: "2027-01-01",
+    title: "🕯️ Kwanzaa",
+    color: "bg-red-100 border-red-300",
+    text: "Kwanzaa is a seven-day cultural celebration that honours African heritage, family and community. Each day focuses on one of seven principles: Umoja (Unity), Kujichagulia (Self-Determination), Ujima (Collective Work and Responsibility), Ujamaa (Cooperative Economics), Nia (Purpose), Kuumba (Creativity) and Imani (Faith). These principles encourage people to work together, celebrate their heritage and strengthen their communities.",
   },
 ];
 
@@ -216,13 +213,13 @@ export default function LandingPage() {
       </section>
 
       {/* =====================================================
-          THIS MONTH AT FABLE — OCTOBER 2026
+          THIS MONTH AT FABLE — DECEMBER 2026
       ===================================================== */}
 
       <section className="mx-auto mb-20 max-w-6xl px-6">
         <div className="mb-10 text-center">
           <p className="text-sm font-black uppercase tracking-[0.25em] text-orange-500">
-            October 2026
+            December 2026
           </p>
 
           <h2 className="mt-2 text-3xl font-black text-green-700 drop-shadow-[0_5px_10px_rgba(0,0,0,0.18)] md:text-4xl">
@@ -230,46 +227,9 @@ export default function LandingPage() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-gray-600">
-            Cultural celebrations, awareness months and special days we&apos;re
+            Cultural celebrations, festivals and special days we&apos;re
             exploring together.
           </p>
-        </div>
-
-        {/* ===================================================
-            AWARENESS MONTHS
-        =================================================== */}
-
-        <div className="mb-12">
-          <div className="mb-6 flex items-center gap-4">
-            <div className="h-[3px] w-10 bg-pink-500" />
-
-            <p className="text-xs font-black uppercase tracking-[0.25em] text-pink-600">
-              Throughout October
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {octoberAwarenessMonths.map((item) => (
-              <article
-                key={item.title}
-                className={`flex h-full flex-col rounded-[2rem] border p-7 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl ${item.color}`}
-              >
-                <p
-                  className={`text-xs font-black uppercase tracking-[0.2em] ${item.labelColor}`}
-                >
-                  Awareness Month
-                </p>
-
-                <h3 className="mt-4 text-2xl font-black leading-tight text-stone-800">
-                  {item.title}
-                </h3>
-
-                <p className="mt-5 flex-1 text-sm leading-7 text-stone-700">
-                  {item.text}
-                </p>
-              </article>
-            ))}
-          </div>
         </div>
 
         {/* ===================================================
@@ -286,7 +246,7 @@ export default function LandingPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {octoberEvents.map((event) => (
+            {decemberEvents.map((event) => (
               <article
                 key={event.title}
                 className={`flex h-full flex-col rounded-2xl border p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg ${event.color}`}
