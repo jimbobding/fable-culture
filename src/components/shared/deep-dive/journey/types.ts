@@ -75,7 +75,8 @@ export type JourneyVisualStyle =
   | "forest"
   | "city"
   | "trail"
-  | "outback";
+  | "outback"
+  | "aotearoa";
 
 /* =========================================================
    THEME
@@ -126,6 +127,7 @@ export type JourneyBaseStop = {
   quizComplete?: string;
   photo?: { src: string; alt: string; caption?: string };
   reading?: { label: string; href: string };
+  mediaLinks?: { label: string; href: string }[];
 };
 
 /* =========================================================

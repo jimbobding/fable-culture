@@ -19,6 +19,29 @@ export default function JourneyPath({ theme, visualStyle = "default" }: Props) {
     trail  = expedition path
   */
 
+  if (visualStyle === "aotearoa") {
+    const route = "M250 0 C75 110 70 210 230 320 C420 430 440 525 285 650 Q105 760 175 895 C295 1040 420 1080 300 1220 Q115 1360 200 1500 C350 1620 365 1740 245 1870 Q90 2020 215 2150 Q380 2260 250 2400";
+    return (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[34%] max-w-[430px] -translate-x-1/2">
+        <svg viewBox="0 0 500 2400" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+          <defs>
+            <linearGradient id="aotearoa-coast-to-forest" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#387b8a" />
+              <stop offset="16%" stopColor="#6aa8a2" />
+              <stop offset="24%" stopColor="#759870" />
+              <stop offset="65%" stopColor={theme.path} />
+              <stop offset="100%" stopColor={theme.pathDark} />
+            </linearGradient>
+          </defs>
+          <path d={route} fill="none" stroke={theme.dark} strokeWidth="94" strokeLinecap="round" opacity=".16" />
+          <path d={route} fill="none" stroke="url(#aotearoa-coast-to-forest)" strokeWidth="68" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={route} fill="none" stroke={theme.pathLight} strokeWidth="35" strokeLinecap="round" opacity=".6" />
+          <path d={route} fill="none" stroke="#f2efe1" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 24" opacity=".85" />
+        </svg>
+      </div>
+    );
+  }
+
   if (visualStyle === "outback") {
     const route = "M250 0 C390 90 410 180 290 280 L180 400 Q70 520 200 650 C390 780 390 900 260 1010 L120 1130 Q65 1270 245 1400 C430 1510 390 1640 250 1740 L155 1850 Q80 1980 245 2100 Q380 2250 250 2400";
     return (

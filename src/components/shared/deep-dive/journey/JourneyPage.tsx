@@ -213,6 +213,7 @@ export default function JourneyPage({ config }: Props) {
 
   return (
     <main
+      data-journey-style={config.visualStyle}
       className="min-h-screen overflow-hidden"
       style={{
         backgroundColor: theme.background,

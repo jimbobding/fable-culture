@@ -164,6 +164,22 @@ function StopHeading({
           {stop.text}
         </p>
       )}
+      {stop.mediaLinks?.length ? (
+        <div className="mt-5 space-y-2">
+          {stop.mediaLinks.map((media) => (
+            <a
+              key={media.href}
+              href={media.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-xl border px-4 py-3 text-sm font-bold transition hover:opacity-80 focus-visible:outline focus-visible:outline-2"
+              style={{ color: theme.primary, borderColor: theme.secondary, backgroundColor: theme.background }}
+            >
+              {media.label} ↗
+            </a>
+          ))}
+        </div>
+      ) : null}
       {stop.quiz?.length ? <JourneyQuiz key={stop.id} stop={stop} theme={theme} /> : null}
     </>
   );

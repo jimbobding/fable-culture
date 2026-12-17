@@ -1,0 +1,202 @@
+/* Fable Culture — Oceania earth and ocean
+   Original decorative dots and geometry, not reproductions of Aboriginal
+   storytelling symbols, Māori moko or other culturally specific tattoo designs.
+   All selectors are scoped to this homepage. */
+.oceania-landing {
+  --earth: #a75a3a;
+  --ochre: #d89a51;
+  --sand: #f7ecd7;
+  --ocean: #17443e;
+  --ink: #203e36;
+  background-color: var(--sand);
+  color: var(--ink);
+}
+
+/* Existing coastal hero: a warm, dotted shoreline at the bottom only. */
+.oceania-landing > header {
+  border-radius: 0 0 3rem 1.8rem;
+  border-bottom: 5px solid #c98248;
+}
+.oceania-landing > header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  background:
+    radial-gradient(circle, #f3d39b 1.5px, transparent 2.2px) 0 0 / 13px 8px,
+    radial-gradient(circle, #bf794a 1.5px, transparent 2.2px) 6.5px 4px / 13px 8px,
+    #183e36;
+  pointer-events: none;
+}
+.oceania-landing > header::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  width: min(44%, 29rem);
+  height: 8rem;
+  opacity: .38;
+  background: radial-gradient(circle, #f4d7a2 1.5px, transparent 2.3px) 0 0 / 11px 11px;
+  -webkit-mask-image: radial-gradient(ellipse at bottom right, #000 0 46%, transparent 74%);
+  mask-image: radial-gradient(ellipse at bottom right, #000 0 46%, transparent 74%);
+  pointer-events: none;
+}
+.oceania-landing > header > div:last-of-type {
+  position: relative;
+}
+
+/* A short, dotted brush of colour under each section heading. */
+.oceania-landing > #explore h2::after,
+.oceania-landing > #geography h2::after,
+.oceania-landing > #culture h2::after,
+.oceania-landing > #deep-dives h2::after {
+  content: "";
+  display: block;
+  width: 8rem;
+  height: 9px;
+  margin-top: .75rem;
+  background:
+    radial-gradient(circle, #ac6040 2.1px, transparent 2.7px) 0 0 / 13px 9px,
+    radial-gradient(circle, #c98f4f 1.5px, transparent 2px) 6.5px 3px / 13px 9px;
+}
+.oceania-landing > #deep-dives h2::after {
+  background:
+    radial-gradient(circle, #efc58a 2.1px, transparent 2.7px) 0 0 / 13px 9px,
+    radial-gradient(circle, #c38756 1.5px, transparent 2px) 6.5px 3px / 13px 9px;
+}
+
+/* Six-week cards: red earth, ochre, sand and sea-glass, softly rounded.
+   Keep the current thumbnail size, layout and every existing action. */
+.oceania-landing > #explore article {
+  position: relative;
+  border: 1px solid #82513036;
+  border-radius: 2rem 1.25rem 2rem 1.25rem;
+  padding-bottom: 1.9rem;
+  box-shadow: 0 7px 19px #63412313;
+  color: #203e36;
+}
+.oceania-landing > #explore article:nth-child(even) {
+  border-radius: 1.25rem 2rem 1.25rem 2rem;
+}
+.oceania-landing > #explore article::after {
+  content: "";
+  position: absolute;
+  height: 7px;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: .65rem;
+  background: radial-gradient(circle, #98604680 1.45px, transparent 2px) 0 0 / 11px 7px;
+  pointer-events: none;
+}
+.oceania-landing #research       { background-color: #f1dfbd; }
+.oceania-landing #flags          { background-color: #edc383; }
+.oceania-landing #geography-week { background-color: #cbe2d9; }
+.oceania-landing #art-week       { background-color: #ebc0a4; }
+.oceania-landing #history-week   { background-color: #efd2aa; }
+.oceania-landing #cooking-week   { background-color: #dbe5ce; }
+
+/* Map section: a quiet ocean palette. Decoration never sits over the map. */
+.oceania-landing > #geography {
+  position: relative;
+  background:
+    radial-gradient(ellipse at top right, #a9d1c393, transparent 50%),
+    linear-gradient(145deg, #d7ebe2, #e6e9cf);
+  border-top: 4px solid #659889;
+}
+
+/* A woven-style geometric ribbon -- original abstract geometry. */
+.oceania-landing > #geography::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 7%;
+  right: 7%;
+  height: 10px;
+  opacity: .55;
+  background:
+    linear-gradient(135deg, #386f62 25%, transparent 25%) 0 0 / 20px 10px,
+    linear-gradient(225deg, #386f62 25%, transparent 25%) 0 0 / 20px 10px,
+    linear-gradient(315deg, #ad6d3d 25%, transparent 25%) 10px 0 / 20px 10px,
+    linear-gradient(45deg, #ad6d3d 25%, transparent 25%) 10px 0 / 20px 10px;
+  border-radius: 0 0 1rem 1rem;
+}
+
+/* Red Centre at dusk meets deep Pacific green. */
+.oceania-landing > #deep-dives {
+  position: relative;
+  background: linear-gradient(120deg, #743e2f 0%, #493c2e 35%, #16443e 88%);
+  border-top: 4px solid #d19a5f;
+  border-bottom: 4px solid #bb824d;
+}
+.oceania-landing > #deep-dives::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  opacity: .7;
+  background:
+    radial-gradient(circle, #eac58b 1.6px, transparent 2.2px) 0 0 / 15px 8px,
+    radial-gradient(circle, #c28952 1.3px, transparent 2px) 7.5px 4px / 15px 8px;
+}
+.oceania-landing > #deep-dives article {
+  border-color: #f4d7a250;
+  background-color: #234a40;
+  box-shadow: 0 8px 24px #12282045;
+}
+.oceania-landing > #deep-dives article img {
+  /* Size, aspect ratio and object-fit remain defined by the existing card. */
+  border-bottom: 3px solid #d19a5f;
+}
+
+/* Community cards retain the two photographed entrances. */
+.oceania-landing > #culture {
+  background: linear-gradient(135deg, #f7ecd7, #f1e1c4);
+}
+.oceania-landing > #culture a[href="/oceania/culture-gallery"].group {
+  border-color: #b87244;
+  box-shadow: 0 7px 20px #9d60321f;
+}
+.oceania-landing > #culture a[href="/oceania/culture-kitchen"].group {
+  border-color: #6c9d8d;
+  box-shadow: 0 7px 20px #315b461a;
+}
+
+/* Original geometric edging, recalling woven rhythms and the movement of water.
+   Purely ornamental: no symbols are assigned cultural or spiritual meanings. */
+.oceania-landing > footer {
+  position: relative;
+  border-top: 4px solid #d29b60;
+  background: #173d36;
+}
+.oceania-landing > footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  opacity: .8;
+  background:
+    linear-gradient(135deg, #e0ab68 25%, transparent 25%) 0 0 / 24px 12px,
+    linear-gradient(225deg, #e0ab68 25%, transparent 25%) 0 0 / 24px 12px,
+    linear-gradient(315deg, #b87949 25%, transparent 25%) 12px 0 / 24px 12px,
+    linear-gradient(45deg, #b87949 25%, transparent 25%) 12px 0 / 24px 12px;
+  pointer-events: none;
+}
+.oceania-landing > footer > div {
+  padding-top: .6rem;
+}
+
+@media (max-width: 639px) {
+  .oceania-landing > header { border-radius: 0 0 2rem 1.25rem; }
+  .oceania-landing > header::before { opacity: .2; }
+  .oceania-landing > #explore article { padding-bottom: 1.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oceania-landing *, .oceania-landing *::before, .oceania-landing *::after {
+    scroll-behavior: auto !important;
+  }
+}

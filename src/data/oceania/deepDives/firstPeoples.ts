@@ -8,7 +8,7 @@ export const firstPeoples: DeepDiveConfig = {
   "category": "History",
   "title": "Australia’s First Peoples",
   "titleAccent": "Country. Colonisation. Resistance.",
-  "strapline": "Explore living cultures, the impact of colonisation and the people who stood up for change. This exhibition discusses racism, violence and forced family separation. Explore with a trusted adult if needed.",
+  "strapline": "Aboriginal and Torres Strait Islander peoples are recognised for the world’s oldest continuing cultures. Evidence of Aboriginal occupation in northern Australia dates back around 65,000 years. Explore living cultures, the impact of colonisation and the people who stood up for change. This exhibition discusses racism, violence and forced family separation. Explore with a trusted adult if needed.",
   "heroEyebrow": "Historical exhibition",
   "theme": {
     "background": "#f4e9d5",
@@ -84,10 +84,16 @@ export const firstPeoples: DeepDiveConfig = {
       "date": "65,000+ years",
       "eyebrow": "Chapter 02",
       "title": "Before colonisation",
-      "text": "Archaeological evidence indicates people lived in northern Australia at least 65,000 years ago. Aboriginal and Torres Strait Islander peoples have distinct living cultures.",
+      "text": "Aboriginal and Torres Strait Islander peoples are recognised for the world’s oldest continuing cultures. Evidence of Aboriginal occupation in northern Australia dates back around 65,000 years.",
       "sourceRefs": [
         {
           "sourceId": "country"
+        },
+        {
+          "sourceId": "cultural-continuity-nma"
+        },
+        {
+          "sourceId": "cultural-continuity-aiatsis"
         }
       ]
     },
@@ -97,8 +103,8 @@ export const firstPeoples: DeepDiveConfig = {
       "title": "Discover more",
       "facts": [
         {
-          "title": "Living cultures",
-          "text": "Archaeological evidence indicates people lived in northern Australia at least 65,000 years ago. Aboriginal and Torres Strait Islander peoples have distinct living cultures."
+          "title": "The world’s oldest continuing cultures",
+          "text": "Archaeological evidence from northern Australia reaches back around 65,000 years. Australia’s First Peoples have many distinct, continuing cultures, languages and connections to Country. They are not cultures frozen in time: people continue to adapt, create and pass on knowledge today."
         },
         {
           "title": "Many nations",
@@ -112,6 +118,12 @@ export const firstPeoples: DeepDiveConfig = {
       "sourceRefs": [
         {
           "sourceId": "country"
+        },
+        {
+          "sourceId": "cultural-continuity-nma"
+        },
+        {
+          "sourceId": "cultural-continuity-aiatsis"
         }
       ]
     },
@@ -487,6 +499,18 @@ export const firstPeoples: DeepDiveConfig = {
       "name": "Clarkson and colleagues, Nature (2017)",
       "title": "Human occupation of northern Australia by 65,000 years ago",
       "url": "https://www.nature.com/articles/nature22968"
+    },
+    {
+      "id": "cultural-continuity-nma",
+      "name": "National Museum of Australia",
+      "title": "Evidence of first peoples",
+      "url": "https://digital-classroom.nma.gov.au/defining-moments/evidence-first-peoples"
+    },
+    {
+      "id": "cultural-continuity-aiatsis",
+      "name": "AIATSIS",
+      "title": "First Peoples of Australia",
+      "url": "https://aiatsis.gov.au/explore/first-peoples-australia"
     }
   ]
 };

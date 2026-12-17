@@ -2744,3 +2744,164 @@ and explicit approval.
 
 The existing six-week SMSC pathway and mandatory development
 rules remain unchanged.
+
+## 2026-12-16 — Oceania homepage journey and Geography Explorer
+
+**Last updated:** 2026-12-16
+
+### Milestone
+
+Further local development of the Oceania homepage on the
+`feature/oceania-homepage` branch. The purpose is to make the region
+easier to navigate for Fable House pupils without adding unnecessary
+pages or duplicating existing activities.
+
+### Six-week SMSC pathway (unchanged, mandatory)
+
+1. Research — choose a country and build a fact file.
+2. Flags — Flag Museum and existing flag challenges together.
+3. Geography — interactive country map, Geography Explorer and wildlife.
+4. Art / Clay Club — Culture Gallery and Art Room.
+5. History — History Expedition, timeline where available and First Peoples.
+6. Cooking and R.E. — Culture Kitchen and R.E. resources.
+
+The homepage is ordered as hero, learning journey, interactive map and
+14-country directory, Deep Dives, and footer. All six weeks remain
+accessible; the journey is not a locked progression. The previous
+duplicate Culture Gallery and Culture Kitchen panel at the bottom was
+removed. Any genuinely distinct community destination is retained in
+the footer.
+
+### Homepage design and implementation
+
+- `src/app/oceania/page.tsx`: compact landing page with ordered lesson
+  cards, existing navigation and clickable country links beneath the map.
+- `src/app/oceania/oceania-homepage.css`: scoped earth, ochre, sand and
+  ocean palette; original decorative dotted and geometric accents.
+  Do not copy sacred/restricted Aboriginal artwork, storytelling motifs,
+  Māori moko or other culturally specific tattoo designs.
+- `src/app/oceania/learning-trail.css`: responsive staggered layout,
+  spacing and curved dotted connections. The client-side trail measures
+  its decorative markers, so the curve adapts to changes in card height
+  and responsive layout. No new dependencies or shared engine changes.
+- The homepage map is intended to remain centred and compact, with
+  direct country links beneath. Keep the interactive map functionality.
+- Deep Dive cards remain separate with compact 4:3 photo frames:
+  Dangerous Oceania, Journey Through Country and First Peoples.
+  Preserve the distinction between living Aboriginal cultures and the
+  separate historical exhibition on colonisation, mistreatment,
+  resistance and continuity.
+- A Māori cultural deep dive is planned, not implemented.
+
+### Geography Explorer
+
+- `src/app/oceania/map-comparison/page.tsx` retains the existing route
+  but is now the guided Geography Explorer rather than a raw map test.
+- `src/data/oceania/geography/mapExplorer.ts` contains the topic data:
+  locating Oceania, countries and islands, extreme landscapes, Ring of
+  Fire and coral reefs. Maps, zoom, questions, hints and case studies are
+  used to support the Week 3 geography lesson.
+- "Print a map of Oceania" links to the original Twinkl labelled and
+  blank worksheet resource. The locally downloaded commercial PDF
+  must not be copied into the public website or repository without
+  appropriate permission.
+
+### Remaining work and verification
+
+- Build the Māori cultural experience using reliable, preferably
+  Māori-led sources and public, appropriate cultural material.
+- Complete mobile, keyboard-accessibility and full browser regression
+  testing, including both flag games, country links, map zoom, the
+  curved trail, and navigation to all existing activities.
+- Complete photo/source/permission and audio licensing checks,
+  wildlife encounters and certificate testing, and submission/admin
+  regression checks (including R.E. and Culture Kitchen).
+- Review the final diff and run TypeScript and Git whitespace checks
+  before committing or pushing. The context entry records intended
+  implementation and remaining checks, not a production approval or
+  a claim that full regression testing has passed.
+- Continue to reuse existing shared components and avoid unrequested
+  auth, Firebase, dependencies or changes to other regions.
+
+The current milestone is development only; production deployment remains
+subject to security review and explicit approval.
+
+### 2026-12-16 — First Nations cultural continuity
+
+Both Journey Through Country and First Peoples explicitly highlight the
+world's oldest continuing cultures and the archaeological evidence of
+Aboriginal occupation of northern Australia dating to around 65,000
+years ago. The wording recognises many distinct First Nations cultures,
+ongoing cultural change and knowledge, rather than presenting a single
+unchanging civilisation. Living cultures and the historical exhibition
+on colonisation remain separate.
+
+Sources: Australian Institute of Aboriginal and Torres Strait Islander
+Studies (AIATSIS), First Peoples of Australia:
+https://aiatsis.gov.au/explore/first-peoples-australia
+
+National Museum of Australia, Evidence of first peoples:
+https://digital-classroom.nma.gov.au/defining-moments/evidence-first-peoples
+
+Local browser and full regression verification remain outstanding.
+
+### 2026-12-17 — Journey Through Aotearoa initial deep dive
+
+Initial Māori culture journey at `/oceania/deep-dives/journey-through-aotearoa`.
+Uses the existing JourneyPage/stop engine, a region-specific data file
+`src/data/oceania/deepDives/journeyThroughAotearoa.ts`, and existing local
+Oceania photographs. Added the fourth deep-dive card beside Journey
+Through Country. No shared engine, database, auth or other region changes.
+
+Ten short stops: Polynesian voyaging and settlement, marae and community,
+te reo Māori greetings, harakeke weaving, pounamu, tā moko, kapa haka,
+Matariki, Te Tiriti o Waitangi, and a reflective activity. Stop-specific
+source links include Ngāi Tahu, Te Papa, Te Ara, Matariki and Waitangi Treaty
+Grounds. Distinguish diverse iwi/hapū perspectives and living cultures;
+do not simulate restricted practices or copy moko.
+
+This is the compact initial testing version, deliberately expandable.
+Future additions may include authentic, appropriately licensed audio,
+a verified playable Mū Tōrere activity and additional Māori-led sources.
+No new media were downloaded; identification and permission checks on
+the existing images remain part of the release review. Full browser
+and submission regression tests, access control and security review
+remain outstanding. A controlled testing preview is the next milestone;
+this entry does not authorise a production deployment.
+
+The existing mandatory six-week SMSC pathway remains unchanged.
+
+### 2026-12-17 — Living Cultures and Aotearoa discovery chapters
+
+One Living Cultures entrance on Oceania, with two independent routes.
+Journey Through Country retains its established outback layout and content.
+Journey Through Aotearoa now uses an independent six-chapter discovery
+page, not a second walking trail. Ocean and pounamu palette; original ten
+discoveries retained, six additional stops on waka taua, pā, mau rākau,
+Ka Mate, whakairo and taonga puoro. Māori are presented as diverse living
+communities with farming, fishing, voyaging, artistry and martial traditions.
+Ka Mate is attributed to Te Rauparaha and Ngāti Toa Rangatira. Source links
+to Ngāti Toa, Te Ara, Te Papa, DOC and All Blacks; performances and culturally
+specific recordings link to their publishers rather than being copied.
+Optional openly licensed Commons photos and tūī audio, with on-page credits.
+Check downloaded media visually, playback, source accessibility and school
+filtering during regression tests. No shared engine, Firebase, auth or other
+region changes. The six-week SMSC pathway remains unchanged. Controlled
+testing only; no production deployment authorised by this entry.
+
+### 2026-12-17 — Shared cultural journey engine and Aotearoa visual identity
+
+Supersedes the optional chapter-browser proposal. Living Cultures opens two
+independent travelling paths. Journey Through Country keeps its outback
+appearance, content and shared JourneyPage engine. Journey Through Aotearoa
+uses the same engine with a separately configured ocean-to-forest trail,
+pounamu-green palette, red accents and a New Zealand landscape hero.
+All 16 Māori culture discoveries remain, with clickable shared reveal
+activities and source/media links. If licensed tūī audio is available, the
+existing ambient audio component supplies a seventeenth stop. No invented
+ceremonies, sacred pattern reproductions or combat gameplay. Māori cultural
+sources and media attribution are attached to the relevant stops.
+Shared changes are additive: new visualStyle and optional mediaLinks;
+style rules are scoped to Aotearoa. Existing routes and Firebase unchanged.
+The mandatory six-week SMSC pathway is unchanged. Local browser testing,
+media review, regression checks and controlled deployment remain outstanding.

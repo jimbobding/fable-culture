@@ -1,0 +1,50 @@
+[
+  {
+    "filename": "world-location.png",
+    "original": "LocationOceania.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/LocationOceania.png",
+    "author": "CIA World Factbook (adapted map)",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "width": 2759,
+    "height": 1404,
+    "source": "https://commons.wikimedia.org/wiki/File:LocationOceania.png",
+    "changes": "Original file retained without edits; shown without cropping."
+  },
+  {
+    "filename": "oceania-relief.jpg",
+    "original": "Oceania laea relief location map.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Oceania_laea_relief_location_map.jpg",
+    "author": "Uwe Dedering / Natural Earth / SRTM30plus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 1181,
+    "height": 1013,
+    "source": "https://commons.wikimedia.org/wiki/File:Oceania_laea_relief_location_map.jpg",
+    "changes": "Original file retained without edits; shown without cropping."
+  },
+  {
+    "filename": "ring-of-fire.png",
+    "original": "Pacific Ring of Fire.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Pacific_Ring_of_Fire.png",
+    "author": "U.S. Geological Survey (USGS)",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "width": 1046,
+    "height": 776,
+    "source": "https://commons.wikimedia.org/wiki/File:Pacific_Ring_of_Fire.png",
+    "changes": "Original file retained without edits; shown without cropping."
+  },
+  {
+    "filename": "coral-reef-distribution.jpg",
+    "original": "Global Reef Distribution.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Global_Reef_Distribution.jpg",
+    "author": "NOAA National Ocean Service",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "width": 2633,
+    "height": 1330,
+    "source": "https://commons.wikimedia.org/wiki/File:Global_Reef_Distribution.jpg",
+    "changes": "Original file retained without edits; shown without cropping."
+  }
+]

@@ -2,12 +2,12 @@ import type { JourneyConfig } from "@/components/shared/deep-dive/journey/types"
 
 export const journeyThroughCountry: JourneyConfig = {
   "slug": "journey-through-country",
-  "regionName": "Oceania",
-  "regionHref": "/oceania",
+  "regionName": "Living Cultures",
+  "regionHref": "/oceania/deep-dives/living-cultures",
   "title": "Journey through",
   "titleAccent": "Country",
   "eyebrow": "Aboriginal Australian knowledge and living cultures",
-  "intro": "Follow an illustrated trail through selected examples of Aboriginal Australian knowledge. This is a learning journey, not a real route or a cultural ceremony. We acknowledge the Traditional Custodians of the lands and waters explored here.",
+  "intro": "Australia’s Aboriginal peoples are recognised for the world’s oldest continuing cultures. Archaeological finds in northern Australia date to around 65,000 years ago. These diverse cultures are living, evolving and passed on between generations. Follow an illustrated trail through selected examples of Aboriginal Australian knowledge. This is a learning journey, not a real route or a cultural ceremony. We acknowledge the Traditional Custodians of the lands and waters explored here.",
   "startLabel": "Every landscape has a story",
   "endLabel": "Keep learning about Country",
   "visualStyle": "outback",
@@ -149,8 +149,8 @@ export const journeyThroughCountry: JourneyConfig = {
         "caption": "Uluṟu is on Aṉangu Country."
       },
       "reading": {
-        "label": "Explore AIATSIS",
-        "href": "https://aiatsis.gov.au/"
+        "label": "National Museum: evidence of first peoples",
+        "href": "https://digital-classroom.nma.gov.au/defining-moments/evidence-first-peoples"
       }
     },
     {
@@ -167,10 +167,10 @@ export const journeyThroughCountry: JourneyConfig = {
       "id": "many-peoples",
       "type": "fact",
       "title": "Many peoples, many languages",
-      "text": "Australia is home to many distinct Aboriginal nations and Torres Strait Islander peoples. This journey explores selected Aboriginal examples, not a single way of life.",
+      "text": "Australia is home to many distinct Aboriginal nations and Torres Strait Islander peoples. This journey explores selected Aboriginal examples, not a single way of life. The world’s oldest continuing cultures are found in Australia, with archaeological evidence going back around 65,000 years.",
       "marker": "🗺️",
       "eyebrow": "Discovery 02",
-      "highlight": "Country is not one uniform culture.",
+      "highlight": "Around 65,000 years of cultural history — and still continuing.",
       "reading": {
         "label": "Explore the AIATSIS map",
         "href": "https://aiatsis.gov.au/explore/map-indigenous-australia"
