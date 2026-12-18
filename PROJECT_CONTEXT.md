@@ -2909,3 +2909,41 @@ media review, regression checks and controlled deployment remain outstanding.
 ### Oceania country completeness repair
 
 Five missing country profiles (Federated States of Micronesia, Marshall Islands, Palau, Nauru and Tuvalu) were added as starter mini pages using the existing country engine. Missing Vanuatu imagery was addressed with named Commons candidates and per-image source/licence records. Mele Cascades, Nikenike Vurobaravu and Ensemble Nabanga temporarily replace three cards without suitable verified photographs; any download failures display a labelled photo-pending image. The six-week pathway, homepage navigation and database rules are unchanged. Visual verification, full mini-profile expansion and deployment testing remain outstanding.
+
+## 2026-12-18 — Oceania production milestone
+
+Oceania is now live on the production website:
+https://www.fable-culture.co.uk/oceania
+
+### Status
+- Six-week SMSC learning pathway implemented.
+- All 14 sovereign country profiles included.
+- Interactive regional map and geography resources.
+- Flag Museum and interactive flag games.
+- History Expedition.
+- Dangerous Oceania wildlife photography expedition.
+- Journey Through Country.
+- Journey Through Aotearoa.
+- First Peoples historical exhibition.
+- Culture Gallery and Art Room.
+- Culture Kitchen.
+- R.E. explorer and moderated artefact collection.
+- Existing administration and moderation integrated.
+
+### Outstanding
+- Live classroom and browser testing.
+- Visual verification of photographs.
+- End-to-end submission and moderation testing.
+- Cultural accuracy, attribution and licensing review.
+- Expansion of the five starter country profiles where needed.
+
+### Next development region
+South East Asia, built using the existing reusable
+Fable Culture architecture.
+
+Oceania maintenance remains a separate workstream.
+
+Future development chats should be numbered by region
+and milestone. Each completed milestone should include
+verification, a Git checkpoint, a project context update
+and a handover for the next conversation.
