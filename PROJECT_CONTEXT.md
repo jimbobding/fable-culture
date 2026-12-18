@@ -2905,3 +2905,7 @@ Shared changes are additive: new visualStyle and optional mediaLinks;
 style rules are scoped to Aotearoa. Existing routes and Firebase unchanged.
 The mandatory six-week SMSC pathway is unchanged. Local browser testing,
 media review, regression checks and controlled deployment remain outstanding.
+
+### Oceania country completeness repair
+
+Five missing country profiles (Federated States of Micronesia, Marshall Islands, Palau, Nauru and Tuvalu) were added as starter mini pages using the existing country engine. Missing Vanuatu imagery was addressed with named Commons candidates and per-image source/licence records. Mele Cascades, Nikenike Vurobaravu and Ensemble Nabanga temporarily replace three cards without suitable verified photographs; any download failures display a labelled photo-pending image. The six-week pathway, homepage navigation and database rules are unchanged. Visual verification, full mini-profile expansion and deployment testing remain outstanding.

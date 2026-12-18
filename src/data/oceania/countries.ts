@@ -1007,13 +1007,13 @@ export const countries: Country[] =
       {
         "image": "/images/continents/oceania/countries/vanuatu/places/ss-president-coolidge-wreck.jpg",
         "title": "SS President Coolidge",
-        "description": "A former ocean liner that sank during the Second World War and is now a dive site.",
+        "description": "A passenger liner used as a troop transport that sank in 1942 near Espiritu Santo. This historical photograph shows the ship before it sank.",
         "tag": "Place"
       },
       {
-        "image": "/images/continents/oceania/countries/vanuatu/places/millennium-cave.jpg",
-        "title": "Millennium Cave",
-        "description": "A large cave in the rainforest of Espiritu Santo.",
+        "image": "/images/continents/oceania/countries/vanuatu/places/mele-cascades.jpg",
+        "title": "Mele Cascades",
+        "description": "A series of freshwater waterfalls and pools near Port Vila on Efate.",
         "tag": "Place"
       }
     ],
@@ -1028,9 +1028,9 @@ export const countries: Country[] =
     "pageType": "full",
     "extraFactFile": [
       {
-        "image": "/images/continents/oceania/countries/vanuatu/fact-file/vanuatu-independence-1980.jpg",
+        "image": "/images/continents/oceania/countries/vanuatu/fact-file/vanuatu-independence-day.jpg",
         "title": "Independence in 1980",
-        "description": "Vanuatu gained independence on 30 July 1980 after joint British and French administration."
+        "description": "Vanuatu gained independence on 30 July 1980. The image shows a later Independence Day celebration."
       },
       {
         "image": "/images/continents/oceania/countries/vanuatu/fact-file/vanuatu-flying-fox.jpg",
@@ -1039,8 +1039,8 @@ export const countries: Country[] =
       },
       {
         "image": "/images/continents/oceania/countries/vanuatu/fact-file/vanuatu-rainbow-lorikeet.jpg",
-        "title": "Rainbow lorikeet",
-        "description": "A colourful parrot that feeds on nectar and pollen."
+        "title": "Coconut lorikeet",
+        "description": "A colourful nectar-feeding parrot found across parts of the western Pacific, including Vanuatu. The photo illustrates the species."
       }
     ],
     "figures": [
@@ -1060,9 +1060,9 @@ export const countries: Country[] =
         "description": "Politician, artist and advocate for cultural heritage."
       },
       {
-        "image": "/images/continents/oceania/countries/vanuatu/figures/vanessa-quai.jpg",
-        "title": "Vanessa Quai",
-        "description": "Singer known for sharing Vanuatu and Pacific music."
+        "image": "/images/continents/oceania/countries/vanuatu/figures/nikenike-vurobaravu.jpg",
+        "title": "Nikenike Vurobaravu",
+        "description": "A diplomat and politician who became president in 2022."
       }
     ],
     "culturalSpotlight": [
@@ -1082,9 +1082,9 @@ export const countries: Country[] =
         "description": "A ceremonial performance on Ambrym featuring distinctive masks and costumes."
       },
       {
-        "image": "/images/continents/oceania/countries/vanuatu/cultural-spotlight/vanuatu-water-music.jpg",
-        "title": "Water music",
-        "description": "A musical tradition in which performers create rhythms and tones by moving water."
+        "image": "/images/continents/oceania/countries/vanuatu/cultural-spotlight/vanuatu-nabanga-ensemble.jpg",
+        "title": "Ensemble Nabanga",
+        "description": "Young Ni-Vanuatu musicians rehearsing a traditional tune arranged by Barbara Ididier in 2022."
       }
     ]
   },
@@ -1204,5 +1204,344 @@ export const countries: Country[] =
         "description": "Woven materials play important roles in Kiribati cultural life."
       }
     ]
+  },
+  {
+    "slug": "micronesia",
+    "name": "Federated States of Micronesia",
+    "flag": "🇫🇲",
+    "population": "About 114,000",
+    "capital": "Palikir",
+    "intro": "An independent Pacific country of four states — Yap, Chuuk, Pohnpei and Kosrae — with rich seafaring traditions, reefs and forested islands.",
+    "heroImage": "/images/continents/oceania/countries/micronesia/micronesia-landscape.jpg",
+    "languages": [
+      "English",
+      "Chuukese",
+      "Pohnpeian",
+      "Yapese",
+      "Kosraean and other local languages"
+    ],
+    "currency": "US dollar",
+    "facts": [
+      "The country is part of the wider geographic region called Micronesia.",
+      "Palikir is on the island of Pohnpei.",
+      "The four stars on the flag represent its four states."
+    ],
+    "factFile": {
+      "capital": {
+        "image": "/images/continents/oceania/countries/micronesia/fact-file/palikir-government.jpg",
+        "title": "Palikir",
+        "description": "The national government meets in the capital on Pohnpei."
+      },
+      "food": {
+        "image": "/images/continents/oceania/countries/micronesia/fact-file/pohnpei-breadfruit.jpg",
+        "title": "Breadfruit",
+        "description": "Breadfruit is a traditional staple in Pohnpei and is prepared in many ways."
+      },
+      "wildlife": {
+        "image": "/images/continents/oceania/countries/micronesia/fact-file/pohnpei-lorikeet.jpg",
+        "title": "Pohnpei lorikeet",
+        "description": "A striking red and green parrot found naturally on Pohnpei and nearby islands."
+      },
+      "culture": {
+        "image": "/images/continents/oceania/countries/micronesia/fact-file/yap-stone-money.jpg",
+        "title": "Rai stone money",
+        "description": "On Yap, large circular stones are associated with traditional exchange and ownership."
+      }
+    },
+    "places": [
+      {
+        "image": "/images/continents/oceania/countries/micronesia/places/nan-madol.jpg",
+        "title": "Nan Madol",
+        "description": "A UNESCO World Heritage site off Pohnpei with stone walls and artificial islets.",
+        "tag": "Place"
+      },
+      {
+        "image": "/images/continents/oceania/countries/micronesia/places/chuuk-lagoon.jpg",
+        "title": "Chuuk Lagoon",
+        "description": "A lagoon surrounded by islands and reefs, known for historic shipwrecks.",
+        "tag": "Place"
+      }
+    ],
+    "theme": {
+      "primary": "#176b8d",
+      "secondary": "#19445d",
+      "accent": "#e6c064",
+      "background": "#edf6f7",
+      "surface": "#d5e8ea",
+      "text": "#183b49"
+    },
+    "pageType": "mini",
+    "extraFactFile": [],
+    "figures": [],
+    "culturalSpotlight": []
+  },
+  {
+    "slug": "marshall-islands",
+    "name": "Marshall Islands",
+    "flag": "🇲🇭",
+    "population": "About 42,000",
+    "capital": "Majuro",
+    "intro": "A nation of low coral atolls and islands in the western Pacific, with remarkable ocean navigation traditions and a complex modern history.",
+    "heroImage": "/images/continents/oceania/countries/marshall-islands/marshall-islands-landscape.jpg",
+    "languages": [
+      "Marshallese",
+      "English"
+    ],
+    "currency": "US dollar",
+    "facts": [
+      "The country is made up of 29 atolls and five individual coral islands.",
+      "Its islands are scattered across a very large area of ocean.",
+      "Sea-level rise threatens low-lying communities."
+    ],
+    "factFile": {
+      "capital": {
+        "image": "/images/continents/oceania/countries/marshall-islands/fact-file/majuro-main-road.jpg",
+        "title": "Majuro",
+        "description": "The capital is built along a narrow coral atoll."
+      },
+      "food": {
+        "image": "/images/continents/oceania/countries/marshall-islands/fact-file/pandanus-fruit.jpg",
+        "title": "Pandanus fruit",
+        "description": "Edible varieties of pandanus, called bōb in Marshallese, are traditional foods. Pictured: the fruit."
+      },
+      "wildlife": {
+        "image": "/images/continents/oceania/countries/marshall-islands/fact-file/white-tern.jpg",
+        "title": "White tern",
+        "description": "A white seabird found in tropical Pacific islands, including the Marshall Islands."
+      },
+      "culture": {
+        "image": "/images/continents/oceania/countries/marshall-islands/fact-file/marshallese-stick-chart.jpg",
+        "title": "Navigation stick charts",
+        "description": "Marshallese navigators used models of waves and island positions to teach sea travel."
+      }
+    },
+    "places": [
+      {
+        "image": "/images/continents/oceania/countries/marshall-islands/places/bikini-atoll.jpg",
+        "title": "Bikini Atoll",
+        "description": "A UNESCO World Heritage site marking the damage caused by US nuclear tests and the displacement of islanders.",
+        "tag": "History"
+      },
+      {
+        "image": "/images/continents/oceania/countries/marshall-islands/places/arno-atoll.jpg",
+        "title": "Arno Atoll",
+        "description": "An inhabited atoll near Majuro with narrow strips of land around lagoons.",
+        "tag": "Place"
+      }
+    ],
+    "theme": {
+      "primary": "#246a96",
+      "secondary": "#214663",
+      "accent": "#f59e42",
+      "background": "#edf6f9",
+      "surface": "#d9e9f0",
+      "text": "#193845"
+    },
+    "pageType": "mini",
+    "extraFactFile": [],
+    "figures": [],
+    "culturalSpotlight": []
+  },
+  {
+    "slug": "palau",
+    "name": "Palau",
+    "flag": "🇵🇼",
+    "population": "About 18,000",
+    "capital": "Ngerulmud",
+    "intro": "Palau is an island country in the western Pacific, known for its limestone islands, marine conservation and strong community traditions.",
+    "heroImage": "/images/continents/oceania/countries/palau/palau-landscape.jpg",
+    "languages": [
+      "Palauan",
+      "English and other local languages"
+    ],
+    "currency": "US dollar",
+    "facts": [
+      "Ngerulmud is in Melekeok State on Babeldaob, the largest island.",
+      "The Rock Islands Southern Lagoon is a UNESCO World Heritage site.",
+      "Palau protects important marine habitats."
+    ],
+    "factFile": {
+      "capital": {
+        "image": "/images/continents/oceania/countries/palau/fact-file/ngerulmud-capitol.jpg",
+        "title": "Ngerulmud",
+        "description": "The national capitol complex is located in Melekeok State."
+      },
+      "food": {
+        "image": "/images/continents/oceania/countries/palau/fact-file/palau-taro-patch.jpg",
+        "title": "Taro cultivation",
+        "description": "Taro growing is deeply rooted in Palauan food traditions, including the work of women farmers."
+      },
+      "wildlife": {
+        "image": "/images/continents/oceania/countries/palau/fact-file/golden-jellyfish.jpg",
+        "title": "Golden jellyfish",
+        "description": "Palau's Jellyfish Lake is known for its distinctive populations of jellyfish."
+      },
+      "culture": {
+        "image": "/images/continents/oceania/countries/palau/fact-file/palau-bai.jpg",
+        "title": "Bai meeting house",
+        "description": "Traditional meeting houses are decorated with carved and painted stories."
+      }
+    },
+    "places": [
+      {
+        "image": "/images/continents/oceania/countries/palau/places/ngardmau-waterfall.jpg",
+        "title": "Ngardmau Waterfall",
+        "description": "A waterfall in the forested interior of Babeldaob.",
+        "tag": "Place"
+      },
+      {
+        "image": "/images/continents/oceania/countries/palau/places/peleliu.jpg",
+        "title": "Peleliu",
+        "description": "The island preserves reminders of intense fighting during the Second World War and is home to local communities.",
+        "tag": "History"
+      }
+    ],
+    "theme": {
+      "primary": "#167d80",
+      "secondary": "#234d58",
+      "accent": "#edc64d",
+      "background": "#eef8f4",
+      "surface": "#d4e9e3",
+      "text": "#193f40"
+    },
+    "pageType": "mini",
+    "extraFactFile": [],
+    "figures": [],
+    "culturalSpotlight": []
+  },
+  {
+    "slug": "nauru",
+    "name": "Nauru",
+    "flag": "🇳🇷",
+    "population": "About 13,000",
+    "capital": "Yaren (government district)",
+    "intro": "Nauru, also known as Naoero, is a small single-island country in the Pacific. Its coastal communities and inland mining landscape tell very different stories.",
+    "heroImage": "/images/continents/oceania/countries/nauru/nauru-landscape.jpg",
+    "languages": [
+      "Nauruan",
+      "English"
+    ],
+    "currency": "Australian dollar",
+    "facts": [
+      "Nauru has no officially designated capital city; government offices are in Yaren.",
+      "It is one of the world's smallest independent countries.",
+      "Phosphate mining dramatically changed much of the interior."
+    ],
+    "factFile": {
+      "capital": {
+        "image": "/images/continents/oceania/countries/nauru/fact-file/nauru-parliament.jpg",
+        "title": "Yaren",
+        "description": "The district contains parliament and national government offices."
+      },
+      "food": {
+        "image": "/images/continents/oceania/countries/nauru/fact-file/milkfish.jpg",
+        "title": "Milkfish",
+        "description": "Milkfish were traditionally raised in Buada Lagoon. The photograph shows the species."
+      },
+      "wildlife": {
+        "image": "/images/continents/oceania/countries/nauru/fact-file/nauru-reed-warbler.jpg",
+        "title": "Nauru reed warbler",
+        "description": "This small songbird is found naturally only on Nauru."
+      },
+      "culture": {
+        "image": "/images/continents/oceania/countries/nauru/fact-file/nauru-phosphate.jpg",
+        "title": "Phosphate mining",
+        "description": "Mining shaped the island's economy, landscape and modern history."
+      }
+    },
+    "places": [
+      {
+        "image": "/images/continents/oceania/countries/nauru/places/buada-lagoon.jpg",
+        "title": "Buada Lagoon",
+        "description": "A rare inland freshwater feature surrounded by vegetation and homes.",
+        "tag": "Place"
+      },
+      {
+        "image": "/images/continents/oceania/countries/nauru/places/anibare-bay.jpg",
+        "title": "Anibare Bay",
+        "description": "A bay on the eastern coast with dramatic limestone and ocean views.",
+        "tag": "Place"
+      }
+    ],
+    "theme": {
+      "primary": "#244b76",
+      "secondary": "#43645e",
+      "accent": "#eabd51",
+      "background": "#f3f6ed",
+      "surface": "#e2e9d9",
+      "text": "#233d42"
+    },
+    "pageType": "mini",
+    "extraFactFile": [],
+    "figures": [],
+    "culturalSpotlight": []
+  },
+  {
+    "slug": "tuvalu",
+    "name": "Tuvalu",
+    "flag": "🇹🇻",
+    "population": "About 10,000",
+    "capital": "Funafuti",
+    "intro": "Tuvalu is a Polynesian island country of nine low-lying islands and atolls, where ocean travel, community life and adapting to environmental change are important.",
+    "heroImage": "/images/continents/oceania/countries/tuvalu/tuvalu-landscape.jpg",
+    "languages": [
+      "Tuvaluan",
+      "English",
+      "Other island languages"
+    ],
+    "currency": "Australian dollar and Tuvaluan coins",
+    "facts": [
+      "Funafuti is the capital atoll.",
+      "Many islands are only a few metres above sea level.",
+      "Rising seas and saltwater intrusion threaten homes and traditional gardens."
+    ],
+    "factFile": {
+      "capital": {
+        "image": "/images/continents/oceania/countries/tuvalu/fact-file/tuvalu-government.jpg",
+        "title": "Funafuti",
+        "description": "Government offices and many services are concentrated on Fongafale, part of Funafuti atoll."
+      },
+      "food": {
+        "image": "/images/continents/oceania/countries/tuvalu/fact-file/pulaka-pit.jpg",
+        "title": "Pulaka",
+        "description": "Giant swamp taro is traditionally grown in specially dug pits and is important to Tuvaluan food culture."
+      },
+      "wildlife": {
+        "image": "/images/continents/oceania/countries/tuvalu/fact-file/green-turtle.jpg",
+        "title": "Green sea turtle",
+        "description": "Tuvalu's reefs and lagoon environments provide habitat for marine wildlife including sea turtles. Pictured: a green turtle."
+      },
+      "culture": {
+        "image": "/images/continents/oceania/countries/tuvalu/fact-file/tuvalu-fatele.jpg",
+        "title": "Fatele",
+        "description": "A performance tradition combining song, rhythm and coordinated movements."
+      }
+    },
+    "places": [
+      {
+        "image": "/images/continents/oceania/countries/tuvalu/places/funafuti-beach.jpg",
+        "title": "Funafuti shoreline",
+        "description": "A narrow strip of land between lagoon and ocean illustrates why coastal protection matters.",
+        "tag": "Place"
+      },
+      {
+        "image": "/images/continents/oceania/countries/tuvalu/places/nanumea-beach.jpg",
+        "title": "Nanumea",
+        "description": "The northernmost atoll of Tuvalu, with its own community and island traditions.",
+        "tag": "Place"
+      }
+    ],
+    "theme": {
+      "primary": "#248caa",
+      "secondary": "#285775",
+      "accent": "#f4ca75",
+      "background": "#eff8fa",
+      "surface": "#d6ebed",
+      "text": "#1c3c4b"
+    },
+    "pageType": "mini",
+    "extraFactFile": [],
+    "figures": [],
+    "culturalSpotlight": []
   }
 ];
