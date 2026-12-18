@@ -2947,3 +2947,233 @@ Future development chats should be numbered by region
 and milestone. Each completed milestone should include
 verification, a Git checkpoint, a project context update
 and a handover for the next conversation.
+
+
+## 2026-12-18 — Master regional development playbook
+
+This section supersedes the older standalone New Region Build Brief
+where development practices or reusable systems have evolved.
+Preserve all earlier milestone history.
+
+### Core architecture principle
+
+Reuse architecture, not appearance.
+
+Fable Culture is one educational platform with multiple culturally
+distinct regional experiences.
+
+Shared components must remain region-neutral.
+Regional content, themes, assets and cultural identity should be
+supplied through regional data and configuration.
+
+Inspect the closest existing implementation before creating anything new.
+
+### Reusable component registry
+
+- Country pages: inspect Oceania's dynamic country route and existing shared country components.
+- FactsSection: hybrid static and approved student facts.
+- StudentDiscoveries: moderated student research.
+- Regional Timeline: src/components/shared/regional-timeline/
+- Culture Kitchen: src/components/shared/culture-kitchen/
+- Culture Gallery and Art Room: src/components/shared/culture-gallery/
+- Deep Dives: src/components/shared/deep-dive/
+- Interactive Journeys: src/components/shared/deep-dive/journey/
+- Wildlife Expedition: src/components/shared/deep-dive/wildlife/
+- Historical Exhibition: src/components/shared/deep-dive/HistoricalExhibition.tsx
+- History Expedition: src/components/shared/history/
+- Flag Museum: src/components/shared/flag-museum/
+- Flag moderation repositories: src/lib/flag-museum/
+- Flag Map Game: src/components/shared/games/flag-map/
+- Guess the Flag: src/components/shared/games/guess-the-flag/
+- Create Your Look: src/components/shared/games/create-your-look/
+- R.E. Explorer and Resource Boxes: src/components/shared/re/
+- Region at Fable: src/components/shared/region-at-fable/
+
+Inspect existing component types and actual usage before extending.
+Do not assume that an existing component is unused simply because
+a static import scanner finds no references.
+
+### Rapid regional setup
+
+Phase 0: Agree the region, countries, curriculum, cultural identity
+and educational objectives with Jimmy.
+
+Phase 1: Generate regional foundations:
+- Dedicated region branch and feature branch.
+- Regional homepage and theme.
+- Canonical country slugs and typed country dataset.
+- One dynamic country route.
+- Country navigation and map configuration.
+- Regional data and asset directories.
+- A draft learning pathway.
+
+Phase 2: Connect existing shared educational systems:
+- Geography and regional exploration.
+- Flag Museum and flag games.
+- Regional Timeline or History Expedition.
+- Culture Gallery and Art Room.
+- Culture Kitchen.
+- R.E. and resource boxes.
+- Student Discoveries and moderated contributions.
+
+Phase 3: Develop distinctive regional content:
+- Researched country profiles.
+- Authentic photography and artwork.
+- Culturally appropriate Deep Dives.
+- Interactive Journeys where educationally justified.
+- Wildlife expeditions or other meaningful games.
+- Classroom activities and printable resources.
+
+Phase 4: Verification:
+- Compare country list, map slugs and page routes.
+- Validate image paths, file signatures and attribution.
+- Test shared systems, mobile layouts and student submissions.
+- Test teacher approval, editing, rejection and deletion.
+- Run TypeScript, production build and Git whitespace checks.
+- Obtain approval before production deployment.
+
+### Proposed regional starter kit
+
+Develop a reusable scripts/scaffold-region.py tool during South East Asia
+development, after inspecting existing route and configuration patterns.
+
+The future tool should support:
+- A typed regional configuration or manifest.
+- Dry-run output before creating files.
+- Batch creation of regional data and route foundations.
+- Existing shared component imports.
+- Consistent country slugs and asset directories.
+- Refusal to overwrite existing files.
+- Route and asset validation.
+
+This tool is proposed, not yet implemented.
+Do not generate duplicate shared engines or invented cultural content.
+
+### Country page standard
+
+Use one dynamic route per region:
+src/app/{region}/[country]/page.tsx
+
+Typical learning structure:
+Hero, Quick Facts, Overview, Fact File, Timeline,
+Influential Figures, Cultural Spotlight, Places and Facts.
+
+Adapt content to the country without sacrificing consistency.
+Never publish country navigation without a corresponding country record.
+Avoid duplicate featured subjects across different countries.
+
+### Educational and visual standards
+
+Design for SEND learners and alternative provision.
+Use concise information, genuine photographs, clear navigation,
+active discovery, practical activities and respectful cultural learning.
+
+Deep Dives must use reliable sources and appropriate citations.
+Use progressive disclosure instead of overwhelming learners with text.
+Do not make every activity a conventional quiz.
+
+Each region must have its own distinct visual and cultural identity.
+Do not copy another region's appearance.
+
+### Images and media
+
+Use descriptive lowercase, hyphenated filenames and exact case matching.
+Preserve appropriate aspect ratios, transparency and visual quality.
+Keep attribution and licensing records when sourcing assets.
+
+Proposed permanent image regulator:
+scripts/regulate-images.py
+
+Initial optimisation targets:
+- Heroes: longest edge 2400px, approximately 500-900 KB.
+- Standard photographs: 1600px, approximately 150-400 KB.
+- Cards: 1000px, approximately 100-250 KB.
+- Wildlife: 2000px, approximately 200-600 KB.
+- Maps, artwork and transparent sprites: individual review.
+
+Targets are flexible. Do not damage educational detail.
+Use dry runs and backups before processing existing media.
+The regulator remains a pending development task.
+
+### Maintenance and security
+
+Maintenance must run alongside regional development rather than
+being postponed until the entire website is complete.
+
+Priorities:
+1. School media privacy and safeguarding.
+2. Gallery authentication and Firebase permissions.
+3. Submission and moderation security.
+4. Image regulator and asset integrity.
+5. Verified unused files and duplicate resources.
+6. Incremental component improvement.
+
+Preserve the existing teacher login experience.
+Do not introduce unnecessary passwords or duplicate moderation systems.
+Review and test security controls before deploying changes.
+Never commit credentials, private keys, pupil data or debug logs.
+
+### December 2026 repository audit baseline
+
+Audit of main at f34135fe:
+- 1600 tracked paths.
+- 316 source files and 82 route declarations.
+- 14/14 Oceania country records.
+- TypeScript passed.
+- 26 missing static asset references across older regions.
+- No missing static asset references identified in Oceania.
+- 144 image signature mismatch warnings.
+- 27 exact duplicate asset groups.
+- Approximately 1.10 GiB working checkout, predominantly public assets.
+
+These are historical audit figures, not a permanent current inventory.
+
+Initial housekeeping on maintenance/repository-housekeeping:
+- Firebase debug logs archived and ignored.
+- Three unreferenced tracked component backups removed.
+- Local TypeScript and Git checks passed.
+- Verify branch commit and promotion status before further changes.
+
+Security investigation, image optimisation, remaining asset repairs
+and visual testing are outstanding.
+
+### Development workflow and conversation management
+
+Use numbered region and milestone conversations.
+Examples: SEA-01, SEA-02, MAINT-01 and OCE-LIVE.
+
+Jimmy remains the project architect and approves major decisions.
+
+Develop one logical feature or batch of related files at a time.
+Prefer exact file paths, verified scripts and cohesive change batches.
+Avoid unnecessary checks between every individual file creation.
+Run appropriate checks at the end of each batch.
+
+Git workflow:
+feature -> region -> dev -> main -> Vercel
+
+Cross-region maintenance branches may merge into dev directly.
+Synchronise main and dev before starting major new development.
+Verify branch ancestry before any promotion.
+
+At every milestone:
+- Record completed work, branch and commit.
+- Record tests and outstanding issues.
+- Update PROJECT_CONTEXT.md.
+- Create the next chat handover.
+- Recommend a new conversation before context becomes unwieldy.
+
+### Next region: South East Asia
+
+Use SEA-01 to establish the architecture, inspect reusable systems,
+agree the curriculum and develop the regional scaffolding process.
+
+South East Asia must remain distinct from East Asia.
+
+Include Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar,
+Philippines, Singapore, Thailand, Timor-Leste and Vietnam.
+
+The Oceania six-week pathway remains unchanged.
+Agree South East Asia's own teaching pathway with Jimmy.
+
+Oceania production testing and maintenance continue independently.
