@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 js-practice/
+
+# Firebase logs and local backups
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+*.bak
